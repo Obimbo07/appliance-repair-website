@@ -88,7 +88,7 @@ The Cloudflare Worker uses a D1 database named `applicare` to retain each notifi
 
 The Wrangler binding points to the production D1 database `applicare`, and migration `0001_create_email_outbox.sql` has been applied. Do not create another database or replace its ID. Apply future migrations with `pnpm d1:remote:migrate` after reviewing the target.
 
-The first deployment creates the `applicare-website` Worker on its `workers.dev` subdomain. This config has no custom-domain route, so deployment does not change `applicare.co.ke`. After the Worker exists, add SMTP values and any recipient overrides in its settings; store `SMTP_USERNAME` and `SMTP_PASSWORD` as secrets.
+The initial `applicare-website` Worker is deployed without a public route (`workers_dev: false`) so its email settings can be configured before applicants or customers can use it. After SMTP is configured and a real delivery test succeeds, set `workers_dev` to `true` and redeploy to publish the `workers.dev` URL. There is no custom-domain route, so this does not change `applicare.co.ke`. After the Worker exists, add SMTP values and any recipient overrides in its settings; store `SMTP_USERNAME` and `SMTP_PASSWORD` as secrets.
 
 For local development, run `pnpm d1:local:migrate`; it creates/updates the local D1 database only.
 
@@ -152,4 +152,4 @@ After callback verification, users are redirected to:
 
 ## Deploy
 
-This application is configured for Cloudflare Workers using OpenNext. The production D1 database and outbox migration are configured; set the Worker variables and secrets above before relying on email delivery. The current Wrangler config deploys to `workers.dev` and does not attach a custom domain.
+This application is configured for Cloudflare Workers using OpenNext. The production D1 database and outbox migration are configured. The current Wrangler config keeps the Worker private with `workers_dev: false` and does not attach a custom domain. Configure the Worker variables and secrets above, verify email delivery, then enable `workers_dev` before a public `workers.dev` deployment.
