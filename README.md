@@ -118,7 +118,13 @@ pnpm d1:local:migrate
 pnpm preview
 ```
 
-`pnpm preview` builds and runs a local Workers preview; it does not deploy. For production, create the OpenNext bundle with `pnpm exec opennextjs-cloudflare build`, then deploy with `pnpm exec wrangler deploy` after verifying Worker variables and secrets. On Windows, OpenNext may require Developer Mode or WSL because its build creates symlinks.
+`pnpm preview` builds and runs a local Workers preview; it does not deploy. This application uses OpenNext on Cloudflare Workers; it is not a static Cloudflare Pages export. For production, configure Workers Builds with:
+
+- Build command: `pnpm cf:build`
+- Deploy command: `pnpm cf:deploy`
+- Wrangler Worker name: `applicare-website`
+
+For a manual deployment, run `pnpm deploy` after verifying Worker variables and secrets. On Windows, OpenNext may require Developer Mode or WSL because its build creates symlinks.
 
 ## 6. Lint
 
@@ -131,6 +137,7 @@ pnpm lint
 - `pnpm dev` - start development server
 - `pnpm build` - create production build
 - `pnpm cf:build` - create the Cloudflare OpenNext bundle
+- `pnpm cf:deploy` - deploy the existing OpenNext bundle to Cloudflare Workers
 - `pnpm deploy` - build and deploy the Cloudflare Worker
 - `pnpm start` - run production server
 - `pnpm lint` - run ESLint
