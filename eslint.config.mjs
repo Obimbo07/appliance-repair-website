@@ -7,5 +7,6 @@ export default defineConfig([
     ".next/**",
     ".open-next/**",
     "node_modules/**",
+    "cloudflare-env.d.ts",
   ]),
 ])

@@ -23,6 +23,7 @@ export default function AnimatedCounter({
   const hasAnimated = useRef(false)
 
   useEffect(() => {
+    const counterElement = counterRef.current
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting && !hasAnimated.current) {
@@ -33,13 +34,13 @@ export default function AnimatedCounter({
       { threshold: 0.1 }
     )
 
-    if (counterRef.current) {
-      observer.observe(counterRef.current)
+    if (counterElement) {
+      observer.observe(counterElement)
     }
 
     return () => {
-      if (counterRef.current) {
-        observer.unobserve(counterRef.current)
+      if (counterElement) {
+        observer.unobserve(counterElement)
       }
     }
   }, [])
