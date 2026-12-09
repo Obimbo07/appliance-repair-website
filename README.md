@@ -130,6 +130,8 @@ pnpm lint
 
 - `pnpm dev` - start development server
 - `pnpm build` - create production build
+- `pnpm cf:build` - create the Cloudflare OpenNext bundle
+- `pnpm deploy` - build and deploy the Cloudflare Worker
 - `pnpm start` - run production server
 - `pnpm lint` - run ESLint
 

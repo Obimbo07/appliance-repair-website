@@ -8,6 +8,8 @@
   },
   "scripts": {
     "build": "next build --webpack",
+    "cf:build": "opennextjs-cloudflare build",
+    "deploy": "opennextjs-cloudflare build && wrangler deploy",
     "dev": "next dev",
     "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
     "cf:types": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts",
