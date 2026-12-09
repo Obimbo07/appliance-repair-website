@@ -3,7 +3,7 @@ import { Metadata } from 'next'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import { GraduationCap, Wrench, Users, Clock, Award, CheckCircle, BookOpen, Settings } from 'lucide-react'
-import Link from 'next/link'
+import TrainingEnquiryForm from '@/components/TrainingEnquiryForm'
 
 export const metadata: Metadata = {
   title: 'Appliance Repair Training | Professional Certification in Kenya',
@@ -68,6 +68,12 @@ export default function TrainingPage() {
           <p className="text-xl text-blue-200 max-w-2xl mx-auto animate-fadeInUp animation-delay-200">
             Learn appliance repair from industry experts. Gain practical skills and start your career in appliance repair.
           </p>
+          <a
+            href="#training-enquiry"
+            className="mt-7 inline-flex min-h-12 max-w-full items-center justify-center rounded-lg bg-orange-500 px-6 py-3 text-center font-bold text-white transition hover:bg-orange-600 sm:px-8"
+          >
+            Ask About Training
+          </a>
         </div>
       </section>
 
@@ -159,6 +165,8 @@ export default function TrainingPage() {
         </div>
       </section>
 
+      <TrainingEnquiryForm programs={trainingPrograms.map((program) => program.title)} />
+
       {/* Request Training CTA */}
       <section className="py-16 bg-blue-900 text-white relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-r from-blue-900 to-blue-700 opacity-90" />
@@ -168,18 +176,18 @@ export default function TrainingPage() {
             Send us a training request and our team will get in touch with you to discuss program details, schedules, and pricing.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a 
-              href="mailto:information@applicare.co.ke?subject=Training%20Program%20Request&body=Hello%20Applicare%20Team%2C%0A%0AI%20am%20interested%20in%20your%20appliance%20repair%20training%20programs.%20Please%20provide%20more%20information%20about%3A%0A%0A-%20Available%20programs%0A-%20Training%20schedules%0A-%20Pricing%20and%20payment%20options%0A%0AThank%20you!"
-              className="bg-orange-500 text-white px-8 py-4 font-bold rounded hover:bg-orange-600 transition-all duration-300 hover:scale-105 hover:shadow-lg inline-flex items-center justify-center gap-2 text-lg"
+            <a
+              href="#training-enquiry"
+              className="min-h-12 bg-orange-500 text-white px-6 py-4 font-bold rounded hover:bg-orange-600 transition-all duration-300 inline-flex items-center justify-center gap-2 text-center text-lg sm:px-8"
             >
               <Award className="w-5 h-5" />
-              Request Training Info
+              Fill Quick Enquiry Form
             </a>
             <a 
               href="https://wa.me/254704118177?text=Hello%20Applicare%2C%20I%20am%20interested%20in%20your%20appliance%20repair%20training%20programs.%20Please%20provide%20more%20information."
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-green-500 text-white px-8 py-4 font-bold rounded hover:bg-green-600 transition-all duration-300 hover:scale-105 hover:shadow-lg inline-flex items-center justify-center gap-2 text-lg"
+              className="min-h-12 bg-green-500 text-white px-6 py-4 font-bold rounded hover:bg-green-600 transition-all duration-300 inline-flex items-center justify-center gap-2 text-center text-lg sm:px-8"
             >
               WhatsApp Us
             </a>

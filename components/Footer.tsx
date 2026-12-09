@@ -81,6 +81,9 @@ export default function Footer() {
               <Link href="/about" className="flex items-center gap-2 hover:text-yellow-400">
                 <span>›</span> About Us
               </Link>
+              <Link href="/reviews" className="flex items-center gap-2 hover:text-yellow-400">
+                <span>›</span> Reviews
+              </Link>
               <Link href="/services" className="flex items-center gap-2 hover:text-yellow-400">
                 <span>›</span> Our Services
               </Link>
@@ -93,6 +96,12 @@ export default function Footer() {
               <Link href="/contact" className="flex items-center gap-2 hover:text-yellow-400">
                 <span>›</span> Contact Us
               </Link>
+              <div className="pt-3">
+                <h4 className="mb-3 font-semibold text-white">Work With Us</h4>
+                <Link href="/careers#technician-application" className="flex items-center gap-2 hover:text-yellow-400">
+                  <span>›</span> Join Our Technician Network
+                </Link>
+              </div>
             </div>
           </div>
         </div>

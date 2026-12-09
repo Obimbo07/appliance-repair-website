@@ -1,11 +1,12 @@
 'use client'
 
-import React, { useState } from 'react'
+import React, { useRef, useState } from 'react'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import { Phone, Mail, MapPin, Clock, Send } from 'lucide-react'
 
 export default function ContactPage() {
+  const submissionIdRef = useRef<string | null>(null)
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -15,28 +16,52 @@ export default function ContactPage() {
   })
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitted, setSubmitted] = useState(false)
+  const [submissionError, setSubmissionError] = useState('')
+  const [whatsAppUrl, setWhatsAppUrl] = useState('')
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+    submissionIdRef.current = null
     setFormData({ ...formData, [e.target.name]: e.target.value })
   }
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
+    setSubmitted(false)
+    setSubmissionError('')
     setIsSubmitting(true)
-    
+
     const message = `New Contact Form Submission:
 Name: ${formData.name}
 Email: ${formData.email}
-  Phone: ${formData.phone}
-  Subject: ${formData.subject}
-  Message: ${formData.message}`
-    
-    // Open WhatsApp with the message
-    window.open(`https://wa.me/254704118177?text=${encodeURIComponent(message)}`, '_blank')
-    
-    setIsSubmitting(false)
-    setSubmitted(true)
-    setFormData({ name: '', email: '', phone: '', subject: '', message: '' })
+Phone: ${formData.phone}
+Subject: ${formData.subject}
+Message: ${formData.message}`
+    const url = `https://wa.me/254704118177?${new URLSearchParams({ text: message }).toString()}`
+    setWhatsAppUrl(url)
+    window.open(url, '_blank', 'noopener,noreferrer')
+    const submissionId = submissionIdRef.current ?? crypto.randomUUID()
+    submissionIdRef.current = submissionId
+
+    try {
+      const response = await fetch('/api/contact-enquiries', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...formData, submissionId }),
+      })
+      const result = await response.json() as { message?: string }
+      if (!response.ok) {
+        throw new Error(result.message || 'The email notification could not be sent.')
+      }
+
+      setSubmitted(true)
+      setFormData({ name: '', email: '', phone: '', subject: '', message: '' })
+    } catch (error) {
+      setSubmissionError(
+        error instanceof Error ? error.message : 'Email could not be sent. Please use WhatsApp instead.',
+      )
+    } finally {
+      setIsSubmitting(false)
+    }
   }
 
   return (
@@ -138,7 +163,22 @@ Email: ${formData.email}
               
               {submitted && (
                 <div className="mb-6 p-4 bg-green-100 text-green-700 rounded-lg animate-fadeInUp">
-                  Thank you for your message! We&apos;ll get back to you soon.
+                  Your enquiry email was delivered to Applicare. Please press Send in WhatsApp to share it there too.
+                  {whatsAppUrl && (
+                    <a className="mt-3 block font-semibold underline" href={whatsAppUrl} target="_blank" rel="noopener noreferrer">
+                      Reopen WhatsApp enquiry
+                    </a>
+                  )}
+                </div>
+              )}
+              {submissionError && (
+                <div className="mb-6 rounded-lg border border-red-200 bg-red-50 p-4 text-red-800" role="alert">
+                  <p>{submissionError}</p>
+                  {whatsAppUrl && (
+                    <a className="mt-3 inline-block font-semibold underline" href={whatsAppUrl} target="_blank" rel="noopener noreferrer">
+                      Send your enquiry in WhatsApp
+                    </a>
+                  )}
                 </div>
               )}
 

@@ -148,10 +148,13 @@ export default function Header() {
               <Link href="/about" className="flex items-center gap-1 px-3 py-6 text-sm text-gray-700 hover:text-purple-600 font-medium transition-colors duration-300 relative group whitespace-nowrap">
                 About
               </Link>
+              <Link href="/careers#technician-application" className="px-3 py-6 text-sm text-gray-700 hover:text-purple-600 font-medium transition-colors duration-300 whitespace-nowrap">
+                For Technicians
+              </Link>
               <Link href="/projects" className="px-3 py-6 text-sm text-gray-700 hover:text-purple-600 font-medium transition-colors duration-300 whitespace-nowrap">
                 Projects
               </Link>
-              <Link href="/about#testimonials" className="px-3 py-6 text-sm text-gray-700 hover:text-purple-600 font-medium transition-colors duration-300 whitespace-nowrap">
+              <Link href="/reviews" className="px-3 py-6 text-sm text-gray-700 hover:text-purple-600 font-medium transition-colors duration-300 whitespace-nowrap">
                 Reviews
               </Link>
               <Link href="/blog" className="px-3 py-6 text-sm text-gray-700 hover:text-purple-600 font-medium transition-colors duration-300 whitespace-nowrap">
@@ -257,8 +260,9 @@ export default function Header() {
           </div>
           
           <Link href="/about" className="hover:text-purple-600 font-semibold transition-colors duration-300 hover:translate-x-2 transform" onClick={() => setIsOpen(false)}>About</Link>
+          <Link href="/careers#technician-application" className="hover:text-purple-600 font-semibold transition-colors duration-300 hover:translate-x-2 transform" onClick={() => setIsOpen(false)}>For Technicians</Link>
           <Link href="/projects" className="hover:text-purple-600 font-semibold transition-colors duration-300 hover:translate-x-2 transform" onClick={() => setIsOpen(false)}>Projects</Link>
-          <Link href="/about#testimonials" className="hover:text-purple-600 font-semibold transition-colors duration-300 hover:translate-x-2 transform" onClick={() => setIsOpen(false)}>Reviews</Link>
+          <Link href="/reviews" className="hover:text-purple-600 font-semibold transition-colors duration-300 hover:translate-x-2 transform" onClick={() => setIsOpen(false)}>Reviews</Link>
           <Link href="/blog" className="hover:text-purple-600 font-semibold transition-colors duration-300 hover:translate-x-2 transform" onClick={() => setIsOpen(false)}>Blog</Link>
           <Link href="/careers" className="hover:text-purple-600 font-semibold transition-colors duration-300 hover:translate-x-2 transform" onClick={() => setIsOpen(false)}>Careers</Link>
           <Link href="/training" className="hover:text-purple-600 font-semibold transition-colors duration-300 hover:translate-x-2 transform" onClick={() => setIsOpen(false)}>Training</Link>

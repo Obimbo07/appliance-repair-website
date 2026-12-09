@@ -2,6 +2,7 @@
 
 import React from 'react'
 import Link from 'next/link'
+import Image from 'next/image'
 import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import { useBooking } from '@/components/BookingProvider'
@@ -16,7 +17,7 @@ export default function SolarPage() {
 
       {/* Hero Section */}
       <section className="relative py-16 bg-gradient-to-r from-yellow-900 to-orange-700 text-white overflow-hidden">
-        <div className="absolute inset-0 bg-[url('/image9.jpeg')] bg-cover bg-center opacity-10" />
+        <div className="absolute inset-0 bg-[url('/bifacial-solar-modules-explained.jpg')] bg-cover bg-center opacity-10" />
         <div className="max-w-7xl mx-auto px-4 relative z-10">
           <Link href="/services" className="inline-flex items-center text-yellow-200 hover:text-white mb-6 transition-colors">
             <ArrowLeft className="w-4 h-4 mr-2" />
@@ -50,6 +51,55 @@ export default function SolarPage() {
                   With rising electricity costs in Kenya, solar energy is the smart investment for your future. Our systems are designed to provide reliable power, reduce your carbon footprint, and offer significant long-term savings. We use only high-quality, certified components backed by manufacturer warranties and our expert installation guarantee.
                 </p>
               </div>
+
+              {/* Bifacial Solar Modules */}
+              <section className="bg-white rounded-lg shadow-lg overflow-hidden mb-8">
+                <div className="grid md:grid-cols-2">
+                  <div className="relative min-h-[280px] md:min-h-full">
+                    <Image
+                      src="/bifacial-solar-modules-explained.jpg"
+                      alt="Solar panels illuminated by sunlight at a solar installation"
+                      fill
+                      sizes="(max-width: 768px) 100vw, 50vw"
+                      className="object-cover"
+                    />
+                  </div>
+                  <div className="p-8">
+                    <p className="text-sm font-semibold uppercase tracking-wide text-orange-600 mb-2">
+                      Solar technology
+                    </p>
+                    <h2 className="text-3xl font-bold text-gray-800 mb-4">
+                      Bifacial Solar Modules Explained
+                    </h2>
+                    <p className="text-gray-600 leading-relaxed mb-4">
+                      Bifacial solar modules can generate electricity from light reaching both the front and rear of the panel. The amount of additional energy they produce depends on the installation, not just the module itself.
+                    </p>
+                    <p className="text-gray-600 leading-relaxed mb-5">
+                      Ground reflectivity, panel height and tilt, row spacing, rear-side shading and site conditions all affect performance. A roof or mounting structure that blocks reflected light may limit the benefit, so expected output should be assessed for the specific property.
+                    </p>
+                    <ul className="space-y-2 text-gray-700 mb-6">
+                      <li className="flex items-start gap-2">
+                        <Check className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" />
+                        <span>Compare projected energy yield with the total system cost.</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <Check className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" />
+                        <span>Consider rear-side clearance, reflectivity and shading in the design.</span>
+                      </li>
+                      <li className="flex items-start gap-2">
+                        <Check className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" />
+                        <span>Base expected performance on the module specifications and a site assessment.</span>
+                      </li>
+                    </ul>
+                    <button
+                      onClick={openBooking}
+                      className="inline-flex items-center justify-center rounded-lg bg-orange-600 px-5 py-3 font-semibold text-white transition-colors hover:bg-orange-700"
+                    >
+                      Ask About Solar Options
+                    </button>
+                  </div>
+                </div>
+              </section>
 
               {/* What We Offer */}
               <div className="bg-white rounded-lg shadow-lg p-8 mb-8">

@@ -4,6 +4,7 @@ import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import AnimatedCounter from '@/components/AnimatedCounter'
 import { Users, Award, Clock, Shield, Target, Heart } from 'lucide-react'
+import Link from 'next/link'
 
 export const metadata: Metadata = {
   title: 'About Applicare | Professional Appliance Repair in Kenya',
@@ -40,7 +41,6 @@ const values = [
 
 const stats = [
   { number: 500, suffix: '+', label: 'Repairs Completed' },
-  { number: 98, suffix: '%', label: 'Customer Satisfaction' },
   { number: 24, suffix: '/7', label: 'Support Available' },
   { number: 3, suffix: '+', label: 'Years Experience' },
 ]
@@ -95,7 +95,7 @@ export default function AboutPage() {
       {/* Stats */}
       <section className="py-12 bg-blue-900 text-white overflow-hidden">
         <div className="max-w-7xl mx-auto px-4">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="grid grid-cols-2 lg:grid-cols-3 gap-8">
             {stats.map((stat, idx) => (
               <div key={idx} className="text-center animate-fadeInUp hover:scale-110 transition-transform duration-300" style={{ animationDelay: `${idx * 100}ms` }}>
                 <AnimatedCounter 
@@ -146,6 +146,14 @@ export default function AboutPage() {
             <p className="text-gray-600 text-center max-w-3xl mx-auto leading-relaxed">
               All our technicians are trained and certified to repair appliances from all major brands including LG, Samsung, Hotpoint, Bosch, Hisense, and more. We invest in continuous training to ensure our team stays up-to-date with the latest repair techniques and technologies.
             </p>
+            <div className="mt-6 text-center">
+              <Link
+                href="/careers#technician-application"
+                className="inline-flex items-center justify-center rounded-lg bg-orange-500 px-6 py-3 font-bold text-white transition hover:bg-orange-600 focus:outline-none focus:ring-4 focus:ring-orange-200"
+              >
+                Join Our Technician Network
+              </Link>
+            </div>
           </div>
         </div>
       </section>

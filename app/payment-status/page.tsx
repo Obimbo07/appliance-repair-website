@@ -1,7 +1,6 @@
 import Link from 'next/link'
 import type { Metadata } from 'next'
-
-export const runtime = 'edge'
+import RetryBookingEmail from '@/components/RetryBookingEmail'
 
 export const metadata: Metadata = {
   title: 'Payment Status | Applicare Appliance Repair Kenya',
@@ -15,6 +14,7 @@ export const metadata: Metadata = {
 type SearchParams = {
   status?: string
   reference?: string
+  email_status?: string
 }
 
 function getStatusCopy(status?: string) {
@@ -57,6 +57,7 @@ export default async function PaymentStatusPage({
   const params = await searchParams
   const status = params.status
   const reference = params.reference
+  const emailStatus = params.email_status
   const copy = getStatusCopy(status)
 
   return (
@@ -71,6 +72,15 @@ export default async function PaymentStatusPage({
         {reference && (
           <p className="text-sm text-gray-500 mb-6">
             Reference: <span className="font-semibold text-gray-700">{reference}</span>
+          </p>
+        )}
+
+        {status === 'success' && emailStatus === 'retryable' && reference && (
+          <RetryBookingEmail reference={reference} />
+        )}
+        {status === 'success' && emailStatus === 'uncertain' && (
+          <p className="mb-6 rounded-lg border border-amber-200 bg-amber-50 p-4 text-left text-sm text-amber-950">
+            Your payment succeeded, but email delivery could not be confirmed. To avoid a duplicate notification, please do not retry it. Contact support and share your payment reference.
           </p>
         )}
 

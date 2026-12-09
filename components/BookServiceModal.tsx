@@ -167,8 +167,10 @@ export default function BookServiceModal({ isOpen, onClose }: BookServiceModalPr
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
               </svg>
             </div>
-            <h3 className="text-xl font-bold text-gray-800 mb-2">Booking Request Sent!</h3>
-            <p className="text-gray-600">We&apos;ll contact you shortly to confirm your appointment.</p>
+            <h3 className="text-xl font-bold text-gray-800 mb-2">Redirecting to Paystack</h3>
+            <p className="text-gray-600">
+              Your booking is not confirmed until payment succeeds. Applicare will be notified after Paystack verifies your payment.
+            </p>
           </div>
         ) : (
           /* Form */
