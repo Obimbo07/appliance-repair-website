@@ -67,9 +67,6 @@ const nextConfig = {
   },
   compress: true,
   poweredByHeader: false,
-  typescript: {
-    ignoreBuildErrors: true,
-  },
   images: {
     formats: ['image/webp', 'image/avif'],
     remotePatterns: [
