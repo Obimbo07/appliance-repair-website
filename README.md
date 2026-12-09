@@ -29,23 +29,19 @@ cd appliance-repair-website
 
 ## 2. Install Dependencies
 
-This repo includes `pnpm-lock.yaml`, so `pnpm` is recommended.
+Use Node.js `22.23.4` (pinned in `.node-version` and `.nvmrc`) and pnpm `10.17.1` (pinned in `package.json`).
+
+This repo uses pnpm and commits `pnpm-lock.yaml`; install dependencies with pnpm only.
 
 ```bash
-pnpm install
-```
-
-If you do not use pnpm:
-
-```bash
-npm install
+pnpm install --frozen-lockfile
 ```
 
 ## 3. Configure Email and Cloudflare D1
 
 Email is sent through a generic authenticated SMTP relay using Nodemailer. No SMTP provider or credentials are bundled with the project. The SMTP relay must accept TLS submission connections from Cloudflare Workers; port 25 is not supported. Use port 465 (implicit TLS) or 587 (STARTTLS).
 
-For local development, copy `.dev.vars.example` to `.dev.vars` and set your own values. Keep `.dev.vars` and `.env.local` out of source control. For Cloudflare, configure variables and secrets in **Workers & Pages → applicare-website → Settings → Variables and Secrets**:
+For local development, copy `.dev.vars.example` to `.dev.vars` and set your own values. Keep `.dev.vars` and `.env.local` out of source control. For Cloudflare Workers, configure runtime variables and secrets in **Workers & Pages → applicare-website → Settings → Variables and Secrets**:
 
 ```env
 # Required SMTP settings
@@ -67,9 +63,15 @@ DISCOUNT_NOTIFICATION_EMAIL=
 # Existing Paystack configuration
 PAYSTACK_SECRET_KEY=
 PAYSTACK_CALLBACK_URL=
+NEXT_PUBLIC_SITE_URL=https://applicare.co.ke
+SITE_URL=https://applicare.co.ke
+ALLOWED_ORIGINS=
+NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION=
 ```
 
 Set `SMTP_USERNAME` and `SMTP_PASSWORD` as Cloudflare secrets. Keep all six SMTP values server-side; do not prefix them with `NEXT_PUBLIC_` or put them in frontend code. `SMTP_PORT=25` is rejected. `SMTP_SECURE` is not used: TLS mode is selected from the port.
+
+Also set `PAYSTACK_SECRET_KEY` as a Worker secret. Set `PAYSTACK_CALLBACK_URL`, `SITE_URL`, `ALLOWED_ORIGINS`, and notification recipient overrides as Worker variables. Set `NEXT_PUBLIC_SITE_URL` and `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` in the Workers Builds build variables as well, because Next.js embeds these public metadata values at build time. Do not put secret values in Workers Builds variables unless the build itself requires them.
 
 Notification recipients and templates are workflow-specific:
 
@@ -118,13 +120,15 @@ pnpm d1:local:migrate
 pnpm preview
 ```
 
-`pnpm preview` builds and runs a local Workers preview; it does not deploy. This application uses OpenNext on Cloudflare Workers; it is not a static Cloudflare Pages export. For production, configure Workers Builds with:
+`pnpm preview` builds and runs a local Workers preview; it does not deploy. This application uses OpenNext on Cloudflare Workers; it is not a static Cloudflare Pages export. Do not configure `@cloudflare/next-on-pages` or a Pages build output directory. Configure **Workers Builds** for the `applicare-website` Worker with:
 
 - Build command: `pnpm cf:build`
 - Deploy command: `pnpm cf:deploy`
-- Wrangler Worker name: `applicare-website`
+- Production branch: `main`
+- Root directory: `/`
+- The Worker name must match Wrangler's `applicare-website`.
 
-For a manual deployment, run `pnpm deploy` after verifying Worker variables and secrets. On Windows, OpenNext may require Developer Mode or WSL because its build creates symlinks.
+Workers Builds settings are stored in Cloudflare, not in this repository's Wrangler config. For a manual deployment, run `pnpm deploy` after verifying Worker variables and secrets. On Windows, OpenNext may require Developer Mode or WSL because its build creates symlinks.
 
 ## 6. Lint
 

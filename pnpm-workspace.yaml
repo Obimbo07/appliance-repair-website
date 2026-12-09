@@ -1,2 +1,5 @@
+strictDepBuilds: true
 onlyBuiltDependencies:
+  - esbuild
   - sharp
+  - workerd
