@@ -1,6 +1,7 @@
 'use client'
 
 import React from 'react'
+import Link from 'next/link'
 import { useBooking } from './BookingProvider'
 
 const serviceItems = [
@@ -53,7 +54,7 @@ export default function ServiceGrid() {
             Comprehensive Home Appliances Repair Services
           </h2>
           <p className="text-gray-700 max-w-2xl mx-auto">
-            We offer a comprehensive range of repair services for all major home appliances. Whether your refrigerator is leaking, your oven isn't heating, or your washing machine is making strange noises, we have the solution.
+            We offer a comprehensive range of repair services for all major home appliances. Whether your refrigerator is leaking, your oven isn&apos;t heating, or your washing machine is making strange noises, we have the solution.
           </p>
         </div>
 
@@ -77,9 +78,9 @@ export default function ServiceGrid() {
 
               <h3 className="font-bold text-lg text-gray-800 mb-3">{service.title}</h3>
               <p className="text-gray-700 text-sm mb-4">{service.description}</p>
-              <a href="/services" className="text-purple-600 font-semibold text-sm hover:text-purple-800">
+              <Link href="/services" className="text-purple-600 font-semibold text-sm hover:text-purple-800">
                 Learn More »
-              </a>
+              </Link>
             </div>
           ))}
         </div>

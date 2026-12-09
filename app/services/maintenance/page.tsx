@@ -53,7 +53,7 @@ export default function MaintenancePage() {
 
               {/* What We Offer */}
               <div className="bg-white rounded-lg shadow-lg p-8 mb-8">
-                <h2 className="text-3xl font-bold text-gray-800 mb-6">What's Included</h2>
+                <h2 className="text-3xl font-bold text-gray-800 mb-6">What&apos;s Included</h2>
                 <div className="grid sm:grid-cols-2 gap-4">
                   {[
                     'Comprehensive appliance inspection',

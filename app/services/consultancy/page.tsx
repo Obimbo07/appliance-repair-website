@@ -44,10 +44,10 @@ export default function ConsultancyPage() {
               <div className="bg-white rounded-lg shadow-lg p-8 mb-8">
                 <h2 className="text-3xl font-bold text-gray-800 mb-4">Professional Appliance Consultancy</h2>
                 <p className="text-gray-600 leading-relaxed text-lg mb-4">
-                  Our expert consultancy services help you navigate the complex world of home and commercial appliances. Whether you're purchasing new equipment, upgrading existing systems, or optimizing appliance performance, our certified consultants provide valuable insights and recommendations tailored to your specific needs.
+                  Our expert consultancy services help you navigate the complex world of home and commercial appliances. Whether you&apos;re purchasing new equipment, upgrading existing systems, or optimizing appliance performance, our certified consultants provide valuable insights and recommendations tailored to your specific needs.
                 </p>
                 <p className="text-gray-600 leading-relaxed text-lg">
-                  With years of experience in appliance repair and maintenance, we understand what works and what doesn't. Let us guide you to make smart, cost-effective decisions that will save you time and money in the long run.
+                  With years of experience in appliance repair and maintenance, we understand what works and what doesn&apos;t. Let us guide you to make smart, cost-effective decisions that will save you time and money in the long run.
                 </p>
               </div>
 

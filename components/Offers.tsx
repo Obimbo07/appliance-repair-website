@@ -33,7 +33,7 @@ export default function Offers() {
             Exclusive Deals on Appliance Repairs
           </h2>
           <p className="text-gray-700 max-w-2xl mx-auto">
-            Don't miss out on these incredible savings! Book your appliance repair service today and benefit from our special offers, available for a limited time only. Your home deserves the best care at the best value.
+            Don&apos;t miss out on these incredible savings! Book your appliance repair service today and benefit from our special offers, available for a limited time only. Your home deserves the best care at the best value.
           </p>
         </div>
 

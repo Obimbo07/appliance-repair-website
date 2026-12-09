@@ -201,7 +201,7 @@ export default function SolarPage() {
                     <CheckCircle2 className="w-6 h-6 text-green-600 flex-shrink-0 mt-1" />
                     <div>
                       <h4 className="font-semibold text-gray-800 mb-1">Increase Property Value</h4>
-                      <p className="text-gray-600">Solar installations can increase your property's market value by up to 20%.</p>
+                      <p className="text-gray-600">Solar installations can increase your property&apos;s market value by up to 20%.</p>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">

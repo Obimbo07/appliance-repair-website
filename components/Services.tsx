@@ -82,7 +82,7 @@ export default function Services() {
             Comprehensive Home Appliances Repair Services
           </h2>
           <p className="text-gray-700 text-lg max-w-2xl mx-auto leading-relaxed">
-            We offer a comprehensive range of repair services for all major home appliances. Whether your refrigerator is leaking, your oven isn't heating, or your washing machine is making strange noises, we have the solution.
+            We offer a comprehensive range of repair services for all major home appliances. Whether your refrigerator is leaking, your oven isn&apos;t heating, or your washing machine is making strange noises, we have the solution.
           </p>
           <div className="w-32 h-1 bg-gray-300 mx-auto mt-8"></div>
         </div>

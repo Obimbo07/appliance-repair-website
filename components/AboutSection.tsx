@@ -17,7 +17,7 @@ export default function AboutSection() {
               We Bring Your Appliances Back to Life
             </h2>
             <p className="text-gray-700 mb-8 leading-relaxed">
-              Applicare was born out of a simple realization: too many people in Nairobi, Nakuru and surrounding regions were struggling with unreliable repair services. We provide professional, honest, and dependable appliance repair solutions with transparent pricing, skilled technicians, and genuine parts. Whether it's a minor fault or complex electrical issue, our team restores your appliances with speed and precision.
+              Applicare was born out of a simple realization: too many people in Nairobi, Nakuru and surrounding regions were struggling with unreliable repair services. We provide professional, honest, and dependable appliance repair solutions with transparent pricing, skilled technicians, and genuine parts. Whether it&apos;s a minor fault or complex electrical issue, our team restores your appliances with speed and precision.
             </p>
 
             {/* Features List */}

@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useCallback, useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import { Phone, ChevronLeft, ChevronRight } from 'lucide-react'
 import { useBooking } from './BookingProvider'
@@ -38,19 +38,19 @@ export default function Hero() {
   const submissionIdRef = useRef<string | null>(null)
   const { openBooking } = useBooking()
 
+  const nextSlide = useCallback(() => {
+    if (isAnimating) return
+    setIsAnimating(true)
+    setCurrentSlide((prev) => (prev + 1) % heroSlides.length)
+    setTimeout(() => setIsAnimating(false), 600)
+  }, [isAnimating])
+
   useEffect(() => {
     const timer = setInterval(() => {
       nextSlide()
     }, 6000)
     return () => clearInterval(timer)
-  }, [currentSlide])
-
-  const nextSlide = () => {
-    if (isAnimating) return
-    setIsAnimating(true)
-    setCurrentSlide((prev) => (prev + 1) % heroSlides.length)
-    setTimeout(() => setIsAnimating(false), 600)
-  }
+  }, [nextSlide])
 
   const prevSlide = () => {
     if (isAnimating) return

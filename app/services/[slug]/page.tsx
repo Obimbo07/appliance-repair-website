@@ -21,7 +21,7 @@ export default function ServiceDetailPage() {
         <Header />
         <div className="max-w-7xl mx-auto px-4 py-20 text-center">
           <h1 className="text-4xl font-bold text-gray-800 mb-4">Service Not Found</h1>
-          <p className="text-gray-600 mb-8">The service you're looking for doesn't exist.</p>
+          <p className="text-gray-600 mb-8">The service you&apos;re looking for doesn&apos;t exist.</p>
           <Link href="/services" className="text-orange-500 font-semibold hover:text-orange-600">
             ← Back to Services
           </Link>
