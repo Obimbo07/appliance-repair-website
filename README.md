@@ -41,29 +41,58 @@ If you do not use pnpm:
 npm install
 ```
 
-## 3. Create Environment Variables
+## 3. Configure Email and Cloudflare D1
 
-Create a `.env.local` file in the project root and add:
+Email is sent through a generic authenticated SMTP relay using Nodemailer. No SMTP provider or credentials are bundled with the project. The SMTP relay must accept TLS submission connections from Cloudflare Workers; port 25 is not supported. Use port 465 (implicit TLS) or 587 (STARTTLS).
+
+For local development, copy `.dev.vars.example` to `.dev.vars` and set your own values. Keep `.dev.vars` and `.env.local` out of source control. For Cloudflare, configure variables and secrets in **Workers & Pages → applicare-website → Settings → Variables and Secrets**:
 
 ```env
-# Paystack
-PAYSTACK_SECRET_KEY=your_paystack_secret_key
-PAYSTACK_CALLBACK_URL=http://localhost:3000/api/paystack/callback
-
-# SMTP (Email)
-SMTP_HOST=your_smtp_host
+# Required SMTP settings
+SMTP_HOST=
 SMTP_PORT=587
-SMTP_SECURE=false
-SMTP_USER=your_smtp_user
-SMTP_PASS=your_smtp_password
-SMTP_FROM="Applicare <no-reply@yourdomain.com>"
-ADMIN_NOTIFICATION_EMAIL=your_admin_email@example.com
+SMTP_USERNAME=
+SMTP_PASSWORD=
+SMTP_FROM_EMAIL=
+SMTP_FROM_NAME=Applicare
+
+# Optional recipient overrides
+ADMIN_NOTIFICATION_EMAIL=information@applicare.co.ke
+TRAINING_NOTIFICATION_EMAIL=
+TECHNICIAN_NOTIFICATION_EMAIL=
+CONTACT_NOTIFICATION_EMAIL=
+BOOKING_NOTIFICATION_EMAIL=
+DISCOUNT_NOTIFICATION_EMAIL=
+
+# Existing Paystack configuration
+PAYSTACK_SECRET_KEY=
+PAYSTACK_CALLBACK_URL=
 ```
 
-Notes:
-- `PAYSTACK_SECRET_KEY` is required for payment initialization and verification.
-- If `PAYSTACK_CALLBACK_URL` is not set, the app falls back to your current origin.
-- SMTP values are required for booking notification emails.
+Set `SMTP_USERNAME` and `SMTP_PASSWORD` as Cloudflare secrets. Keep all six SMTP values server-side; do not prefix them with `NEXT_PUBLIC_` or put them in frontend code. `SMTP_PORT=25` is rejected. `SMTP_SECURE` is not used: TLS mode is selected from the port.
+
+Notification recipients and templates are workflow-specific:
+
+- Training enquiries go to `ADMIN_NOTIFICATION_EMAIL`, or `TRAINING_NOTIFICATION_EMAIL`, or `information@applicare.co.ke` in that order. Applicants receive an acknowledgement when they provide an email address.
+- Technician applications go to `TECHNICIAN_NOTIFICATION_EMAIL` or `info@applicare.co.ke`; the application form has no applicant email field and retains WhatsApp as a fallback.
+- Contact and home-page service enquiries go to `CONTACT_NOTIFICATION_EMAIL` or `information@applicare.co.ke`. Applicants receive an acknowledgement when an email address is provided; WhatsApp remains available.
+- Paid bookings, including solar bookings, are notified only after Paystack verification. They go to `BOOKING_NOTIFICATION_EMAIL` or `information@applicare.co.ke`; the customer receives an acknowledgement.
+- Discount enquiries go to `DISCOUNT_NOTIFICATION_EMAIL` or `information@applicare.co.ke`; no discount code is generated or promised by the email acknowledgement.
+- Careers and equipment-hire links that open the visitor's email application (`mailto:`) remain client-side email links and do not use SMTP.
+
+`ADMIN_NOTIFICATION_EMAIL` is specifically the training notification override. The other workflows have their own optional recipient variables so their recipients can be configured independently.
+
+### D1 email outbox
+
+The Cloudflare Worker uses a D1 database named `applicare` to retain each notification before sending it. Each email has a stable idempotency key; sent entries have their message payload erased, retries skip emails already delivered, and ambiguous SMTP outcomes are marked uncertain rather than resent automatically. Pending messages remain available for retry through the same form or the payment-status retry button. The database holds contact/application details while a message is pending, so restrict D1 access to the production service administrators.
+
+The Wrangler binding points to the production D1 database `applicare`, and migration `0001_create_email_outbox.sql` has been applied. Do not create another database or replace its ID. Apply future migrations with `pnpm d1:remote:migrate` after reviewing the target.
+
+The first deployment creates the `applicare-website` Worker on its `workers.dev` subdomain. This config has no custom-domain route, so deployment does not change `applicare.co.ke`. After the Worker exists, add SMTP values and any recipient overrides in its settings; store `SMTP_USERNAME` and `SMTP_PASSWORD` as secrets.
+
+For local development, run `pnpm d1:local:migrate`; it creates/updates the local D1 database only.
+
+Paystack still requires `PAYSTACK_SECRET_KEY`. If `PAYSTACK_CALLBACK_URL` is unset, the app uses the current site origin.
 
 ## 4. Run the Project Locally
 
@@ -75,12 +104,21 @@ Open:
 
 `http://localhost:3000`
 
-## 5. Build for Production
+## 5. Build and preview
 
 ```bash
 pnpm build
 pnpm start
 ```
+
+For the Cloudflare Workers runtime and local D1 binding:
+
+```bash
+pnpm d1:local:migrate
+pnpm preview
+```
+
+`pnpm preview` builds and runs a local Workers preview; it does not deploy. For production, create the OpenNext bundle with `pnpm exec opennextjs-cloudflare build`, then deploy with `pnpm exec wrangler deploy` after verifying Worker variables and secrets. On Windows, OpenNext may require Developer Mode or WSL because its build creates symlinks.
 
 ## 6. Lint
 
@@ -114,9 +152,4 @@ After callback verification, users are redirected to:
 
 ## Deploy
 
-You can deploy on Vercel or any platform that supports Next.js.
-
-For Vercel:
-1. Import the GitHub repository.
-2. Add the same environment variables from `.env.local` to Vercel project settings.
-3. Deploy.
+This application is configured for Cloudflare Workers using OpenNext. The production D1 database and outbox migration are configured; set the Worker variables and secrets above before relying on email delivery. The current Wrangler config deploys to `workers.dev` and does not attach a custom domain.

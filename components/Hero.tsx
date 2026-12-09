@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import { Phone, ChevronLeft, ChevronRight } from 'lucide-react'
 import { useBooking } from './BookingProvider'
@@ -31,6 +31,11 @@ const heroSlides = [
 export default function Hero() {
   const [currentSlide, setCurrentSlide] = useState(0)
   const [isAnimating, setIsAnimating] = useState(false)
+  const [isRequestSubmitting, setIsRequestSubmitting] = useState(false)
+  const [requestStatus, setRequestStatus] = useState('')
+  const [requestError, setRequestError] = useState('')
+  const [requestWhatsAppUrl, setRequestWhatsAppUrl] = useState('')
+  const submissionIdRef = useRef<string | null>(null)
   const { openBooking } = useBooking()
 
   useEffect(() => {
@@ -55,6 +60,71 @@ export default function Hero() {
   }
 
   const slide = heroSlides[currentSlide]
+
+  async function submitServiceRequest(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    const form = event.currentTarget
+    const data = new FormData(form)
+    const name = String(data.get('name') ?? '').trim()
+    const phone = String(data.get('phone') ?? '').trim()
+    const email = String(data.get('email') ?? '').trim()
+    const address = String(data.get('address') ?? '').trim()
+    const postalCode = String(data.get('postalCode') ?? '').trim()
+    const preferredDate = String(data.get('preferredDate') ?? '').trim()
+    const preferredTime = String(data.get('preferredTime') ?? '').trim()
+    const message = [
+      'Home service request',
+      `Address: ${address || 'Not provided'}`,
+      `Postal code: ${postalCode || 'Not provided'}`,
+      `Preferred date: ${preferredDate || 'Flexible'}`,
+      `Preferred time: ${preferredTime || 'Flexible'}`,
+    ].join('\n')
+    const whatsappMessage = [
+      '*APPLICARE HOME SERVICE REQUEST*',
+      '',
+      `*Name:* ${name}`,
+      `*Phone:* ${phone}`,
+      ...(email ? [`*Email:* ${email}`] : []),
+      `*Address:* ${address || 'Not provided'}`,
+      `*Postal code:* ${postalCode || 'Not provided'}`,
+      `*Preferred date:* ${preferredDate || 'Flexible'}`,
+      `*Preferred time:* ${preferredTime || 'Flexible'}`,
+    ].join('\n')
+    const whatsAppUrl = `https://wa.me/254704118177?${new URLSearchParams({ text: whatsappMessage }).toString()}`
+    setRequestWhatsAppUrl(whatsAppUrl)
+    setRequestStatus('')
+    setRequestError('')
+    setIsRequestSubmitting(true)
+    window.open(whatsAppUrl, '_blank', 'noopener,noreferrer')
+
+    const submissionId = submissionIdRef.current ?? crypto.randomUUID()
+    submissionIdRef.current = submissionId
+    try {
+      const response = await fetch('/api/contact-enquiries', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          submissionId,
+          name,
+          phone,
+          email,
+          subject: 'Home service request',
+          message,
+        }),
+      })
+      const result = await response.json() as { message?: string }
+      if (!response.ok) {
+        throw new Error(result.message || 'The email notification could not be sent.')
+      }
+
+      setRequestStatus(`${result.message} Please press Send in WhatsApp to share your request there too.`)
+      form.reset()
+    } catch (error) {
+      setRequestError(error instanceof Error ? error.message : 'Email could not be sent. Please use WhatsApp instead.')
+    } finally {
+      setIsRequestSubmitting(false)
+    }
+  }
 
   return (
     <section 
@@ -161,51 +231,81 @@ export default function Hero() {
           <h2 className="text-white text-lg md:text-xl font-bold mb-1">Request Your Services</h2>
           <p className="text-gray-300 text-[11px] md:text-xs mb-2">Schedule your home appliance repair online – 24/7 availability</p>
           
-          <form className="space-y-2">
+          <form onSubmit={submitServiceRequest} onChange={() => { submissionIdRef.current = null }} className="space-y-2">
             <input 
               type="text" 
+              name="name"
               placeholder="Your Name" 
+              aria-label="Your name"
+              autoComplete="name"
+              required
               className="w-full px-2.5 md:px-3 py-1.5 md:py-2 text-xs md:text-sm rounded bg-white border-2 border-gray-300 text-gray-800 placeholder-gray-500 focus:ring-2 focus:ring-orange-500 focus:border-orange-500 focus:outline-none transition-all duration-300 shadow-sm" 
             />
             <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
               <input 
                 type="tel" 
+                name="phone"
                 placeholder="Phone" 
+                aria-label="Phone number"
+                autoComplete="tel"
+                required
                 className="w-full px-2.5 md:px-3 py-1.5 md:py-2 text-xs md:text-sm rounded bg-white border-2 border-gray-300 text-gray-800 placeholder-gray-500 focus:ring-2 focus:ring-orange-500 focus:border-orange-500 focus:outline-none transition-all duration-300 shadow-sm" 
               />
               <input 
                 type="email" 
+                name="email"
                 placeholder="Email" 
+                aria-label="Email address"
+                autoComplete="email"
                 className="w-full px-2.5 md:px-3 py-1.5 md:py-2 text-xs md:text-sm rounded bg-white border-2 border-gray-300 text-gray-800 placeholder-gray-500 focus:ring-2 focus:ring-orange-500 focus:border-orange-500 focus:outline-none transition-all duration-300 shadow-sm" 
               />
             </div>
             <input 
               type="text" 
+              name="address"
               placeholder="Address" 
+              aria-label="Service address"
               className="w-full px-2 md:px-3 py-1.5 md:py-2 text-xs md:text-sm rounded bg-white border-2 border-gray-300 text-gray-800 placeholder-gray-500 focus:ring-2 focus:ring-orange-500 focus:border-orange-500 focus:outline-none transition-all duration-300 shadow-sm"
             />
             <input 
               type="text" 
+              name="postalCode"
               placeholder="ZIP Code" 
+              aria-label="Postal code"
               className="w-full px-2 md:px-3 py-1.5 md:py-2 text-xs md:text-sm rounded bg-white border-2 border-gray-300 text-gray-800 placeholder-gray-500 focus:ring-2 focus:ring-orange-500 focus:border-orange-500 focus:outline-none transition-all duration-300 shadow-sm"
             />
             <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
               <input 
                 type="date" 
-                placeholder="Date of Visit" 
+                name="preferredDate"
+                aria-label="Preferred date"
                 className="w-full px-2 md:px-3 py-1.5 md:py-2 text-xs md:text-sm rounded bg-white border-2 border-gray-300 text-gray-800 placeholder-gray-500 focus:ring-2 focus:ring-orange-500 focus:border-orange-500 focus:outline-none transition-all duration-300 shadow-sm"
               />
               <input 
                 type="time" 
-                placeholder="Time of Visit" 
+                name="preferredTime"
+                aria-label="Preferred time"
                 className="w-full px-2 md:px-3 py-1.5 md:py-2 text-xs md:text-sm rounded bg-white border-2 border-gray-300 text-gray-800 placeholder-gray-500 focus:ring-2 focus:ring-orange-500 focus:border-orange-500 focus:outline-none transition-all duration-300 shadow-sm" 
               />
             </div>
+            {requestStatus && (
+              <p className="rounded bg-green-900/80 p-2 text-xs text-green-100" role="status">
+                {requestStatus}
+                {requestWhatsAppUrl && <a className="mt-1 block font-semibold underline" href={requestWhatsAppUrl} target="_blank" rel="noopener noreferrer">Reopen WhatsApp request</a>}
+              </p>
+            )}
+            {requestError && (
+              <p className="rounded bg-red-900/80 p-2 text-xs text-red-100" role="alert">
+                {requestError}
+                {requestWhatsAppUrl && <a className="mt-1 block font-semibold underline" href={requestWhatsAppUrl} target="_blank" rel="noopener noreferrer">Send request in WhatsApp</a>}
+              </p>
+            )}
             <button 
               type="submit" 
+              disabled={isRequestSubmitting}
               className="w-full bg-orange-500 text-white py-2 text-xs md:text-sm font-bold hover:bg-orange-600 rounded transition-all duration-300 hover:scale-[1.02] hover:shadow-lg"
             >
-              Schedule Your Booking
+              {isRequestSubmitting ? 'Sending request…' : 'Send service request'}
             </button>
           </form>
         </div>

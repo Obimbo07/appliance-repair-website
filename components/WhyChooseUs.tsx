@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
+import Link from 'next/link'
 import { Shield, Users, Zap, Clock } from 'lucide-react'
 
 const reasons = [
@@ -120,6 +121,19 @@ export function WhyChooseUs() {
               <p className="text-gray-700 text-sm">{reason.description}</p>
             </div>
           ))}
+        </div>
+
+        <div className="mt-10 flex flex-col items-center justify-between gap-5 rounded-xl bg-white p-6 shadow-sm sm:flex-row sm:p-8">
+          <div>
+            <h3 className="text-xl font-bold text-gray-900">Are you an appliance repair technician?</h3>
+            <p className="mt-1 text-gray-600">Join our growing network and hear about relevant repair opportunities.</p>
+          </div>
+          <Link
+            href="/careers#technician-application"
+            className="inline-flex shrink-0 items-center justify-center rounded-lg bg-orange-500 px-6 py-3 font-bold text-white transition hover:bg-orange-600 focus:outline-none focus:ring-4 focus:ring-orange-200"
+          >
+            Become a Technician
+          </Link>
         </div>
       </div>
     </section>

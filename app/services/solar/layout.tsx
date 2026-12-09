@@ -1,9 +1,9 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Solar Installation in Kenya | Lower Your Power Bills',
+  title: 'Solar Installation in Kenya | Bifacial Solar & Home Systems',
   description:
-    'Install reliable solar systems in Kenya for homes and businesses. Get expert design, quality components, and professional setup from Applicare.',
+    'Explore solar installation for homes and businesses in Kenya, including bifacial solar modules. Get a site-specific system design and professional setup from Applicare.',
   alternates: {
     canonical: '/services/solar',
   },

@@ -98,7 +98,7 @@ export default function BlogPage() {
                   <div className="relative aspect-[4/3]">
                     <Image
                       src={post.image}
-                      alt={post.title}
+                      alt={post.imageAlt ?? post.title}
                       fill
                       sizes="(max-width: 768px) 100vw, 50vw"
                       quality={75}
@@ -167,7 +167,7 @@ export default function BlogPage() {
                     <div className="relative aspect-[4/3] overflow-hidden">
                       <Image
                         src={post.image}
-                        alt={post.title}
+                        alt={post.imageAlt ?? post.title}
                         fill
                         sizes="(max-width: 1024px) 100vw, 33vw"
                         quality={75}
