@@ -78,7 +78,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "baseline-browser-mapping": "^2.11.43",
-    "eslint": "^9.39.5",
+    "eslint": "8.57.1",
     "eslint-config-next": "15.5.29",
     "postcss": "^8.5",
     "tailwindcss": "^4.1.9",
