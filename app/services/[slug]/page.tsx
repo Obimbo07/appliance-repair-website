@@ -1,7 +1,6 @@
 import { services } from '@/lib/service-data'
 import ServiceDetailClient from './ServiceDetailClient'
 
-export const runtime = 'edge'
 export const dynamicParams = false
 
 export function generateStaticParams() {
