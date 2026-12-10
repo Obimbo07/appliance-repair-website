@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { getSiteOrigin, paystackReferenceSchema } from '@/lib/security'
+import { paystackReferenceSchema } from '@/lib/security'
 
 export const runtime = 'edge'
 
@@ -41,7 +41,9 @@ async function verifyPaystackReference(reference: string) {
 }
 
 export async function GET(request: NextRequest) {
-  const origin = getSiteOrigin()
+  const proto = request.headers.get('x-forwarded-proto')
+  const host = request.headers.get('x-forwarded-host') || request.headers.get('host')
+  const origin = proto && host ? `${proto}://${host}` : request.nextUrl.origin
   const searchParams = request.nextUrl.searchParams
   const rawReference = searchParams.get('reference') || searchParams.get('trxref')
 
