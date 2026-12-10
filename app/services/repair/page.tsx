@@ -10,10 +10,6 @@ import { Check, ArrowLeft, Phone, CheckCircle2, Wrench, Zap, AlertCircle, Award 
 export default function RepairPage() {
   const { openBooking } = useBooking()
 
-  React.useEffect(() => {
-    document.title = 'Appliance Repair Services | Applicare - Fast & Reliable Repairs Kenya'
-  }, [])
-
   return (
     <main className="min-h-screen bg-gray-50">
       <Header />
@@ -102,7 +98,7 @@ export default function RepairPage() {
                     </div>
                     <div>
                       <h3 className="text-xl font-bold text-gray-800 mb-2">Washing Machine Repairs</h3>
-                      <p className="text-gray-600">Won't spin or drain, water leaks, loud noises, door lock problems, electrical issues, drum bearing replacement, pump repairs.</p>
+                      <p className="text-gray-600">Won&apos;t spin or drain, water leaks, loud noises, door lock problems, electrical issues, drum bearing replacement, pump repairs.</p>
                     </div>
                   </div>
                   <div className="flex gap-4">
@@ -120,7 +116,7 @@ export default function RepairPage() {
                     </div>
                     <div>
                       <h3 className="text-xl font-bold text-gray-800 mb-2">Dishwasher Repairs</h3>
-                      <p className="text-gray-600">Won't drain or fill, not cleaning properly, leaking, door latch problems, spray arm issues, heating element replacement.</p>
+                      <p className="text-gray-600">Won&apos;t drain or fill, not cleaning properly, leaking, door latch problems, spray arm issues, heating element replacement.</p>
                     </div>
                   </div>
                   <div className="flex gap-4">

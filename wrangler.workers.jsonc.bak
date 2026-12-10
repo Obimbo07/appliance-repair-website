@@ -1,0 +1,27 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "applicare-website",
+  "main": ".open-next/worker.js",
+  "upload_source_maps": true,
+  "compatibility_date": "2026-12-09",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": false,
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    {
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "applicare-website"
+    }
+  ],
+  "d1_databases": [
+    {
+      "binding": "EMAIL_OUTBOX",
+      "database_name": "applicare",
+      "database_id": "4cdcb1bd-d1d4-49be-a261-1b3d77d14b56",
+      "migrations_dir": "migrations"
+    }
+  ]
+}

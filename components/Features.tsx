@@ -60,7 +60,7 @@ export default function Features() {
               We Bring Your Appliances Back to Life
             </h2>
             <p className="text-gray-600 text-lg leading-relaxed">
-              Don't let a malfunctioning appliance disrupt your life. AppliCare is here to provide comprehensive repair solutions for all major brands and models. We offer transparent pricing, convenient online booking, and a satisfaction guarantee, so you can have peace of mind knowing your appliances are in good hands.
+              Don&apos;t let a malfunctioning appliance disrupt your life. AppliCare is here to provide comprehensive repair solutions for all major brands and models. We offer transparent pricing, convenient online booking, and a satisfaction guarantee, so you can have peace of mind knowing your appliances are in good hands.
             </p>
             <div className={`transition-all duration-700 delay-300 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
               <div className="relative mt-6 group aspect-[3/2] w-full max-w-[620px] overflow-hidden rounded-lg">

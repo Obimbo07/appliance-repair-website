@@ -18,9 +18,16 @@ yarn-error.log*
 
 # env files
 .env*
+/.dev.vars
+/.dev.vars.*
+!/.dev.vars.example
 
 # vercel
 .vercel
+
+# Cloudflare OpenNext build output
+/.open-next/
+/.wrangler/
 
 # typescript
 *.tsbuildinfo

@@ -1,5 +1,284 @@
 // Blog posts data - shared between pages
-export const blogPosts = [
+interface BlogPost {
+  id: number
+  slug: string
+  title: string
+  excerpt: string
+  image: string
+  imageAlt?: string
+  category: string
+  author: string
+  date: string
+  readTime: string
+  content: string
+  metaDescription?: string
+  keywords?: string[]
+}
+
+const newBlogPosts: BlogPost[] = [
+  {
+    id: 8,
+    slug: 'why-is-my-fridge-not-cooling',
+    title: 'Why Is My Fridge Not Cooling? 8 Common Causes and Fixes',
+    excerpt: 'Fridge not cooling? Learn eight common causes, safe checks you can try at home, and when to call an appliance technician in Kenya.',
+    metaDescription: 'Fridge not cooling? Learn the 8 most common causes, what you can check yourself, and when to call a technician in Nairobi, Nakuru or Eldoret.',
+    keywords: ['fridge not cooling Kenya', 'refrigerator repair Nairobi', 'fridge troubleshooting', 'fridge repair Nakuru'],
+    image: '/image9.jpeg',
+    imageAlt: 'Refrigerator compressor and cooling components being inspected',
+    category: 'Repair Guides',
+    author: 'Applicare Team',
+    date: '2026-12-09',
+    readTime: '6 min read',
+    content: `
+      <p class="lead">You open the fridge and it feels warm. The milk smells off, vegetables are wilting and the freezer is softening. A fridge that is not cooling does not always need replacing: several common causes are simple to check, while others need a qualified technician.</p>
+      <p>Work through these checks in order. If food has been warm for an extended period, follow safe food-storage guidance and do not taste food to decide whether it is safe.</p>
+
+      <h2>1. Check the temperature setting</h2>
+      <p>A dial can be bumped or a control changed accidentally. As a general guide, set the fresh-food section to about 3-5°C and the freezer to about -18°C, then allow up to 24 hours for temperatures to stabilize. Use an appliance thermometer if you have one.</p>
+
+      <h2>2. Make sure the door is sealing</h2>
+      <p>A dirty, loose or damaged rubber gasket lets warm air enter and makes the compressor work harder. Clean the seal with warm soapy water and dry it. Close the door on a piece of paper: if it slides out with almost no resistance, the seal may need adjustment or replacement. Do not pull or stretch the gasket.</p>
+
+      <h2>3. Clear dust from accessible condenser coils</h2>
+      <p>Coils at the back or underneath release heat. Dust can reduce cooling efficiency. First unplug the fridge. If the coils are safely accessible, use a soft brush or vacuum gently, following the appliance manual. Do not remove electrical covers or touch wiring. In a dusty environment, check the coils a couple of times a year.</p>
+
+      <h2>4. Leave space around the air vents</h2>
+      <p>Cold air needs to circulate between compartments. Avoid packing food against the vents or rear wall. Leave a little space around the appliance as recommended by its manufacturer, and avoid placing it beside a strong heat source.</p>
+
+      <h2>5. Listen for a fan that has stopped</h2>
+      <p>Many frost-free models use an evaporator fan to move cold air from the freezer into the fridge. If the freezer stays cold while the fresh-food section warms up, or you hear an unusual buzzing or scraping sound, a fan or airflow fault may be involved. The fan is an internal component; arrange a technician rather than removing panels.</p>
+
+      <h2>6. Look for heavy frost build-up</h2>
+      <p>A thick layer of frost on the inside back wall of a frost-free freezer can point to a defrost-system or airflow problem. Switching the fridge off may melt the ice temporarily, but it will not repair the failed component. Protect stored food and follow the manual before defrosting; do not chip ice with a knife or sharp tool.</p>
+
+      <h2>7. Notice repeated clicking or a silent compressor</h2>
+      <p>Repeated clicking, a compressor that will not start, or a fridge that stays silent can indicate a start component, compressor, control or power-supply fault. These parts involve electricity and, in some cases, sealed refrigerant circuits. Do not open the system or attempt an electrical repair yourself.</p>
+
+      <h2>8. Consider power interruptions and voltage changes</h2>
+      <p>After an outage, check that the socket is working and that the plug is firmly connected. Repeated surges or unstable voltage can stress electronic controls and compressors. Use only a correctly rated protective device recommended for your appliance, and ask an electrician if the outlet itself appears damaged or overheats.</p>
+
+      <h2>Safe checks you can do at home</h2>
+      <ul>
+        <li>Confirm the fridge has power and check the setting.</li>
+        <li>Clean the door gasket and clear blocked air vents.</li>
+        <li>Clean accessible coils only after unplugging the appliance.</li>
+        <li>Keep the door closed while waiting for the temperature to recover.</li>
+      </ul>
+
+      <h2>When to call a fridge technician</h2>
+      <p>Get professional help if the compressor repeatedly clicks, there is heavy frost or water leakage, the fridge still will not cool after basic checks, or you suspect an electrical or refrigerant fault. Never puncture pipes or open sealed cooling components.</p>
+      <p>Applicare serves customers in Nairobi, Nakuru, Eldoret and surrounding areas. A technician can inspect the appliance, explain the likely fault and provide a quote before repair work is approved. <a href="/services/repair">Learn about appliance repair</a> or request a service assessment.</p>
+      <p><strong>Call or WhatsApp Applicare on 0704 118 177 to discuss a fridge repair.</strong></p>
+    `,
+  },
+  {
+    id: 9,
+    slug: 'washing-machine-error-codes-samsung-lg',
+    title: 'Samsung and LG Washing Machine Error Codes: What They Mean',
+    excerpt: 'Understand common Samsung and LG washing machine codes such as 4E, 5E, UE, OE and dE, plus safe checks to try before booking a repair.',
+    metaDescription: 'Decode common Samsung and LG washing machine error codes such as 5E, 4E, UE, OE and dE, with simple fixes you can try before calling a technician.',
+    keywords: ['Samsung washing machine error codes Kenya', 'LG washer error codes', 'washing machine repair Kenya', 'Samsung 4E error'],
+    image: '/image10.jpeg',
+    imageAlt: 'Washing machine opened for a repair inspection',
+    category: 'Repair Guides',
+    author: 'Applicare Team',
+    date: '2026-12-09',
+    readTime: '7 min read',
+    content: `
+      <p class="lead">When a washing machine stops mid-cycle and displays a code, it is reporting a condition that needs attention. Some codes relate to water supply, drainage or an unbalanced load and can be checked safely. Other codes point to components that should be diagnosed by a technician.</p>
+      <p>Error names differ between models and model years. Check the manual for your exact machine before taking action; the descriptions below are common examples, not a substitute for the manufacturer’s instructions.</p>
+
+      <h2>Common Samsung washing machine codes</h2>
+      <h3>4E, 4C or nF: water is not entering correctly</h3>
+      <p>Check that the water tap is fully open, the inlet hose is not kinked and the household supply is available. If you know how to do so safely, turn off the tap before inspecting the hose connection. A blocked inlet filter or low water pressure can also cause this code. Do not dismantle the inlet valve.</p>
+
+      <h3>5E, 5C or SE: the machine is not draining</h3>
+      <p>Check that the drain hose is not kinked or positioned in a way that prevents drainage. If the manual identifies an accessible pump-filter door, follow its instructions and prepare for water to spill. Unplug the machine first. Coins, buttons and lint can collect in the filter; do not reach into moving parts.</p>
+
+      <h3>UE or UB: the load is unbalanced</h3>
+      <p>Pause the cycle and redistribute the clothes evenly around the drum. A single heavy item can make balancing difficult. Check that the machine is level and stable. If the code repeats with a normal load, the suspension or balance system may need inspection.</p>
+
+      <h3>DE, dC or dE: door or lock issue</h3>
+      <p>Check that no clothing is caught between the door and seal, then close the door firmly. If the door remains locked or the code returns, do not force it; the latch or lock may need repair.</p>
+
+      <h3>LE or LC: possible leak detection</h3>
+      <p>Stop the cycle and look for visible water around the hoses and appliance. If water is present, turn off the water supply and disconnect power only if it is safe to do so. If you cannot identify a simple loose hose or the floor is wet near electrical connections, keep clear and call a technician.</p>
+
+      <h3>HE or HC: water-heating problem</h3>
+      <p>This can indicate a heating element, temperature sensor or control issue. Avoid opening the appliance; electrical testing and component replacement should be handled by a qualified repairer.</p>
+
+      <h2>Common LG washing machine codes</h2>
+      <h3>IE: water inlet problem</h3>
+      <p>Confirm the tap is open, check for a kinked inlet hose and consider whether water pressure is unusually low. A blocked filter may need cleaning according to the manual.</p>
+
+      <h3>OE: drainage problem</h3>
+      <p>Check the drain hose for kinks and clean an accessible drain filter only as described in the user manual. A blocked pump or drain fault needs professional diagnosis.</p>
+
+      <h3>UE: unbalanced load</h3>
+      <p>Pause the cycle, spread the clothes around the drum and try a spin cycle again. Avoid washing one heavy blanket or towel on its own if the manual advises against it.</p>
+
+      <h3>dE or dE1: door not closing or locking</h3>
+      <p>Remove any clothing caught in the seal and close the door gently. If the code remains, the door lock may need servicing; do not bypass the lock.</p>
+
+      <h3>FE, PE or LE: water-level or motor-related fault</h3>
+      <p>These codes can involve an inlet valve, pressure sensor, water-level system or motor, depending on model. For FE, turn off the water if the drum appears to be overfilling. Stop using the machine and arrange a diagnosis rather than opening the cabinet.</p>
+
+      <h3>CL: child lock is active</h3>
+      <p>On many models this is a setting, not a fault. Use the button combination shown in the manual to turn it off; the combination varies by model.</p>
+
+      <h2>A safe reset to try</h2>
+      <p>If there is no leak, burning smell or unusual mechanical noise, switch the machine off and follow the manual’s reset instructions. Waiting a few minutes before restarting may clear a temporary control error. A reset does not fix a recurring mechanical or electrical fault.</p>
+
+      <h2>Habits that help prevent washer faults</h2>
+      <ul>
+        <li>Check pockets and close zips before loading clothes.</li>
+        <li>Follow the manufacturer’s load limits and use the recommended detergent amount.</li>
+        <li>Clean the drain filter at the interval stated in the manual.</li>
+        <li>Leave the door slightly open after a wash if the manual allows it, to help the drum dry.</li>
+      </ul>
+
+      <h2>When to stop and call a technician</h2>
+      <p>Stop the cycle if a code returns after basic checks, water is leaking, you smell burning, or the machine makes a loud grinding noise. Continuing to run a faulty appliance can increase damage. Applicare technicians service Samsung, LG, Hisense, Bosch, Siemens, Electrolux, Whirlpool and other major brands in Nairobi, Nakuru, Eldoret and nearby areas. <a href="/services/repair">Request appliance repair</a> or call/WhatsApp 0704 118 177.</p>
+    `,
+  },
+  {
+    id: 10,
+    slug: 'how-much-does-fridge-repair-cost-in-kenya',
+    title: 'How Much Does Fridge Repair Cost in Kenya? A Practical Guide',
+    excerpt: 'Explore the factors that affect fridge repair costs in Kenya, common repair price estimates and how to compare repair with replacement.',
+    metaDescription: 'What does fridge repair cost in Kenya? See what affects the price, typical repair types, and how to tell when repair beats replacement.',
+    keywords: ['fridge repair cost Kenya', 'refrigerator repair prices Nairobi', 'fridge compressor replacement cost', 'fridge repair quote'],
+    image: '/image9.jpeg',
+    imageAlt: 'Refrigerator compressor area inspected during a repair',
+    category: 'Buying Guides',
+    author: 'Applicare Team',
+    date: '2026-12-09',
+    readTime: '6 min read',
+    content: `
+      <p class="lead">When a fridge breaks down, one of the first questions is, “How much will the repair cost?” The honest answer depends on the fault, appliance model, parts availability and where the service is needed. This guide explains common cost factors and shares indicative 2026 Nairobi-market estimates from the supplied draft.</p>
+      <p><strong>These figures are estimates, not Applicare’s current price list or a service quote.</strong> Prices can change and vary by brand, model, diagnosis, location, parts and labour. Ask for a written quote for your specific fridge before approving work.</p>
+
+      <h2>What affects fridge repair cost?</h2>
+      <ul>
+        <li><strong>The fault:</strong> A door gasket or thermostat is usually a different job from a compressor or electronic control-board repair.</li>
+        <li><strong>Brand and model:</strong> Common models may have easier-to-source parts; less common or premium models can take longer.</li>
+        <li><strong>Part quality:</strong> Ask whether the replacement is genuine or quality-tested and what warranty applies.</li>
+        <li><strong>Fridge design:</strong> A basic single-door model is generally simpler than a frost-free, double-door or side-by-side unit with electronic controls.</li>
+        <li><strong>Location and urgency:</strong> Travel distance, access and after-hours service can affect the final quote.</li>
+      </ul>
+
+      <h2>Indicative fridge repair estimates</h2>
+      <div class="overflow-x-auto">
+        <table>
+          <thead><tr><th scope="col">Repair type</th><th scope="col">Indicative estimate (KES)</th></tr></thead>
+          <tbody>
+            <tr><td>Diagnosis / call-out</td><td>500-2,000</td></tr>
+            <tr><td>Door gasket replacement</td><td>1,500-3,500</td></tr>
+            <tr><td>Thermostat or temperature sensor</td><td>2,000-4,500</td></tr>
+            <tr><td>Start relay / overload protector</td><td>1,500-4,500</td></tr>
+            <tr><td>Evaporator or condenser fan motor</td><td>2,500-7,000</td></tr>
+            <tr><td>Defrost heater, timer or thermistor</td><td>2,000-4,500</td></tr>
+            <tr><td>Main control board</td><td>4,500-18,000</td></tr>
+            <tr><td>Gas leak diagnosis and repair</td><td>3,000-7,000</td></tr>
+            <tr><td>Compressor replacement</td><td>8,000-25,000</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>These ranges are broad market estimates supplied for planning only. They may not include every part, labour or transport charge, and a technician may quote outside them after inspecting a particular model. Sealed-system work should include leak diagnosis and a clear explanation of the repair.</p>
+
+      <h2>Repair or replace the fridge?</h2>
+      <p>Compare the full written repair quote with the cost of a similar replacement, the fridge’s age and its overall condition. If a repair is a large share of the replacement cost, or an older fridge needs a major component, replacement may be worth considering. A newer fridge with a minor fault is often a stronger repair candidate. A good diagnosis should explain both options without pressure.</p>
+
+      <h2>Questions to ask before approving a repair</h2>
+      <ul>
+        <li>What fault did the diagnosis confirm, and what tests support it?</li>
+        <li>Does the quote include parts, labour, transport and any follow-up visit?</li>
+        <li>What part will be installed, and what warranty covers the repair?</li>
+        <li>Will work start only after I approve the quoted amount?</li>
+      </ul>
+
+      <h2>Ways to reduce future repair costs</h2>
+      <ul>
+        <li>Keep accessible condenser coils clean and allow the recommended ventilation space.</li>
+        <li>Check door seals and avoid blocking internal air vents.</li>
+        <li>Use a correctly rated surge protector if recommended for your model.</li>
+        <li>Arrange maintenance when performance changes instead of waiting for a complete breakdown.</li>
+      </ul>
+
+      <h2>Get a clear fridge repair assessment</h2>
+      <p>Applicare serves Nairobi, Nakuru, Eldoret and surrounding areas. A technician can inspect the fridge and provide a quote before any repair is approved. <a href="/services/repair">Learn about our repair service</a>, or call/WhatsApp 0704 118 177 to request an assessment.</p>
+    `,
+  },
+  {
+    id: 11,
+    slug: 'reduce-kplc-bill-appliance-maintenance',
+    title: 'How to Reduce Your KPLC Bill with Simple Appliance Habits',
+    excerpt: 'Practical appliance maintenance and everyday habits that can help Kenyan households manage electricity use without replacing every appliance.',
+    metaDescription: 'Cut your KPLC bill with simple appliance maintenance and habits. Practical tips for fridges, washing machines, cookers, water heaters and more.',
+    keywords: ['reduce electricity bill Kenya appliances', 'lower KPLC bill', 'energy saving appliance maintenance Kenya', 'fridge electricity consumption'],
+    image: '/image11.jpeg',
+    imageAlt: 'Cooker inspected during appliance maintenance',
+    category: 'Energy Efficiency',
+    author: 'Applicare Team',
+    date: '2026-12-09',
+    readTime: '6 min read',
+    content: `
+      <p class="lead">Electricity use depends on household size, appliance type, tariffs and daily habits, so no single tip can promise a particular saving. But regular maintenance and sensible settings can help appliances run as intended and may reduce avoidable energy use.</p>
+
+      <h2>Refrigerators and freezers</h2>
+      <p>A fridge runs throughout the day, so airflow and door sealing matter.</p>
+      <ul>
+        <li>Clean accessible condenser coils as directed in the manual; unplug the appliance first.</li>
+        <li>Check that the door gasket is clean and seals evenly.</li>
+        <li>Use the manufacturer’s recommended settings. A common starting point is about 3-5°C for the fridge and -18°C for the freezer.</li>
+        <li>Let hot food cool before storing it, while following food-safety advice.</li>
+        <li>Keep food organized without blocking air vents, and defrost manual-defrost freezers when ice builds up.</li>
+      </ul>
+
+      <h2>Washing machines and dryers</h2>
+      <ul>
+        <li>Run loads that fit the manufacturer’s capacity guidance instead of repeatedly washing very small loads.</li>
+        <li>Use a lower-temperature cycle when suitable for the fabric and detergent.</li>
+        <li>Use the recommended detergent quantity and clean the drain filter as directed.</li>
+        <li>When practical, line-dry clothes rather than using a powered dryer.</li>
+      </ul>
+
+      <h2>Cookers, ovens and microwaves</h2>
+      <ul>
+        <li>Match the pot size to the hotplate and use a lid when it is safe to do so.</li>
+        <li>Avoid opening the oven door repeatedly while food is cooking.</li>
+        <li>Use a microwave for suitable small portions instead of heating a large oven.</li>
+        <li>Have damaged oven seals or faulty controls checked rather than attempting an electrical repair.</li>
+      </ul>
+
+      <h2>Water heaters and showers</h2>
+      <p>Water heating can be a significant household electricity load. Fix dripping hot taps, insulate accessible hot-water pipes where appropriate and use a timer or switch-off schedule only if the manufacturer recommends it. A faulty thermostat can be unsafe as well as inefficient; have it checked by a qualified technician. Consider solar water heating only after comparing installation costs, household needs and expected use.</p>
+
+      <h2>Air conditioners and fans</h2>
+      <ul>
+        <li>Clean or replace filters according to the manual, especially during periods of frequent use.</li>
+        <li>Keep doors and windows closed while cooling a room.</li>
+        <li>Arrange periodic servicing so airflow and controls can be checked.</li>
+        <li>Use a moderate setting that remains comfortable rather than setting the unit colder than needed.</li>
+      </ul>
+
+      <h2>Small habits that add up</h2>
+      <ul>
+        <li>Switch off lights and devices when they are not being used.</li>
+        <li>Use LED bulbs where suitable and batch ironing when practical.</li>
+        <li>Use a correctly rated surge protector where recommended to help protect electronics from voltage fluctuations.</li>
+      </ul>
+
+      <h2>Why maintenance is worth considering</h2>
+      <p>Dusty coils, blocked filters, leaking door seals and repeated cycles can make appliances work harder. Regular checks can identify wear earlier and help you decide whether a repair is worthwhile. The exact effect on your bill depends on the appliance and household, so treat savings estimates cautiously.</p>
+
+      <h2>Book an appliance maintenance assessment</h2>
+      <p>Applicare provides repair and maintenance services for homes and businesses in Nairobi, Nakuru, Eldoret and nearby areas. Ask about an inspection for the appliances you rely on most. <a href="/services/maintenance">Explore appliance maintenance</a> or call/WhatsApp 0704 118 177.</p>
+    `,
+  },
+]
+
+const existingBlogPosts: BlogPost[] = [
   {
     id: 1,
     slug: 'appliance-repair-services-kenya-training',
@@ -775,6 +1054,8 @@ export const blogPosts = [
     `,
   },
 ]
+
+export const blogPosts: BlogPost[] = [...newBlogPosts, ...existingBlogPosts]
 
 export function getBlogPost(slug: string) {
   return blogPosts.find((p) => p.slug === slug)

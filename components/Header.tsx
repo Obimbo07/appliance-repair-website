@@ -63,10 +63,10 @@ export default function Header() {
                 <a href="https://www.facebook.com/profile.php?id=61586070070904" className="hover:text-orange-500 transition-colors duration-300" aria-label="Facebook">
                   <FacebookIcon />
                 </a>
-                <a href="#" className="hover:text-orange-500 transition-colors duration-300" aria-label="X (Twitter)">
+                <a href="https://x.com" target="_blank" rel="noopener noreferrer" className="hover:text-orange-500 transition-colors duration-300" aria-label="X (Twitter)">
                   <XIcon />
                 </a>
-                <a href="#" className="hover:text-orange-500 transition-colors duration-300" aria-label="LinkedIn">
+                <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" className="hover:text-orange-500 transition-colors duration-300" aria-label="LinkedIn">
                   <LinkedInIcon />
                 </a>
                 <a href="https://www.instagram.com/applicare.ke?igsh=MTZvZDdyeHVzajZmcQ==" className="hover:text-orange-500 transition-colors duration-300" aria-label="Instagram">
@@ -102,7 +102,7 @@ export default function Header() {
                   width={100} 
                   height={100} 
                   className=" object-contain"
-                  priority
+                  priority={false}
                 />
              </div>
             </Link> 
@@ -148,10 +148,13 @@ export default function Header() {
               <Link href="/about" className="flex items-center gap-1 px-3 py-6 text-sm text-gray-700 hover:text-purple-600 font-medium transition-colors duration-300 relative group whitespace-nowrap">
                 About
               </Link>
+              <Link href="/careers#technician-application" className="px-3 py-6 text-sm text-gray-700 hover:text-purple-600 font-medium transition-colors duration-300 whitespace-nowrap">
+                For Technicians
+              </Link>
               <Link href="/projects" className="px-3 py-6 text-sm text-gray-700 hover:text-purple-600 font-medium transition-colors duration-300 whitespace-nowrap">
                 Projects
               </Link>
-              <Link href="/about#testimonials" className="px-3 py-6 text-sm text-gray-700 hover:text-purple-600 font-medium transition-colors duration-300 whitespace-nowrap">
+              <Link href="/reviews" className="px-3 py-6 text-sm text-gray-700 hover:text-purple-600 font-medium transition-colors duration-300 whitespace-nowrap">
                 Reviews
               </Link>
               <Link href="/blog" className="px-3 py-6 text-sm text-gray-700 hover:text-purple-600 font-medium transition-colors duration-300 whitespace-nowrap">
@@ -257,8 +260,9 @@ export default function Header() {
           </div>
           
           <Link href="/about" className="hover:text-purple-600 font-semibold transition-colors duration-300 hover:translate-x-2 transform" onClick={() => setIsOpen(false)}>About</Link>
+          <Link href="/careers#technician-application" className="hover:text-purple-600 font-semibold transition-colors duration-300 hover:translate-x-2 transform" onClick={() => setIsOpen(false)}>For Technicians</Link>
           <Link href="/projects" className="hover:text-purple-600 font-semibold transition-colors duration-300 hover:translate-x-2 transform" onClick={() => setIsOpen(false)}>Projects</Link>
-          <Link href="/about#testimonials" className="hover:text-purple-600 font-semibold transition-colors duration-300 hover:translate-x-2 transform" onClick={() => setIsOpen(false)}>Reviews</Link>
+          <Link href="/reviews" className="hover:text-purple-600 font-semibold transition-colors duration-300 hover:translate-x-2 transform" onClick={() => setIsOpen(false)}>Reviews</Link>
           <Link href="/blog" className="hover:text-purple-600 font-semibold transition-colors duration-300 hover:translate-x-2 transform" onClick={() => setIsOpen(false)}>Blog</Link>
           <Link href="/careers" className="hover:text-purple-600 font-semibold transition-colors duration-300 hover:translate-x-2 transform" onClick={() => setIsOpen(false)}>Careers</Link>
           <Link href="/training" className="hover:text-purple-600 font-semibold transition-colors duration-300 hover:translate-x-2 transform" onClick={() => setIsOpen(false)}>Training</Link>
@@ -266,16 +270,16 @@ export default function Header() {
           
           {/* Social Links - Mobile */}
           <div className="flex items-center gap-4 pt-2 border-t border-gray-200">
-            <a href="#" className="text-gray-600 hover:text-orange-500 transition-colors duration-300" aria-label="Facebook">
+            <a href="https://www.facebook.com/profile.php?id=61586070070904" target="_blank" rel="noopener noreferrer" className="text-gray-600 hover:text-orange-500 transition-colors duration-300" aria-label="Facebook">
               <FacebookIcon />
             </a>
-            <a href="#" className="text-gray-600 hover:text-orange-500 transition-colors duration-300" aria-label="X (Twitter)">
+            <a href="https://x.com" target="_blank" rel="noopener noreferrer" className="text-gray-600 hover:text-orange-500 transition-colors duration-300" aria-label="X (Twitter)">
               <XIcon />
             </a>
-            <a href="#" className="text-gray-600 hover:text-orange-500 transition-colors duration-300" aria-label="LinkedIn">
+            <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" className="text-gray-600 hover:text-orange-500 transition-colors duration-300" aria-label="LinkedIn">
               <LinkedInIcon />
             </a>
-            <a href="#" className="text-gray-600 hover:text-orange-500 transition-colors duration-300" aria-label="Instagram">
+            <a href="https://www.instagram.com/applicare.ke?igsh=MTZvZDdyeHVzajZmcQ==" target="_blank" rel="noopener noreferrer" className="text-gray-600 hover:text-orange-500 transition-colors duration-300" aria-label="Instagram">
               <InstagramIcon />
             </a>
           </div>

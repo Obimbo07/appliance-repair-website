@@ -81,6 +81,9 @@ export default function Footer() {
               <Link href="/about" className="flex items-center gap-2 hover:text-yellow-400">
                 <span>›</span> About Us
               </Link>
+              <Link href="/reviews" className="flex items-center gap-2 hover:text-yellow-400">
+                <span>›</span> Reviews
+              </Link>
               <Link href="/services" className="flex items-center gap-2 hover:text-yellow-400">
                 <span>›</span> Our Services
               </Link>
@@ -93,6 +96,12 @@ export default function Footer() {
               <Link href="/contact" className="flex items-center gap-2 hover:text-yellow-400">
                 <span>›</span> Contact Us
               </Link>
+              <div className="pt-3">
+                <h4 className="mb-3 font-semibold text-white">Work With Us</h4>
+                <Link href="/careers#technician-application" className="flex items-center gap-2 hover:text-yellow-400">
+                  <span>›</span> Join Our Technician Network
+                </Link>
+              </div>
             </div>
           </div>
         </div>
@@ -101,16 +110,16 @@ export default function Footer() {
         <div className="border-t border-gray-700 pt-8">
           <div className="flex items-center justify-between flex-wrap gap-4">
             <div className="flex gap-4">
-              <a href="#" className="text-gray-400 hover:text-yellow-400">
+              <a href="https://www.facebook.com/profile.php?id=61586070070904" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-yellow-400" aria-label="Facebook">
                 <Facebook size={24} />
               </a>
-              <a href="#" className="text-gray-400 hover:text-yellow-400">
+              <a href="https://x.com" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-yellow-400" aria-label="X (Twitter)">
                 <Twitter size={24} />
               </a>
-              <a href="#" className="text-gray-400 hover:text-yellow-400">
+              <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-yellow-400" aria-label="LinkedIn">
                 <Linkedin size={24} />
               </a>
-              <a href="#" className="text-gray-400 hover:text-yellow-400">
+              <a href="https://www.instagram.com/applicare.ke?igsh=MTZvZDdyeHVzajZmcQ==" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-yellow-400" aria-label="Instagram">
                 <Instagram size={24} />
               </a>
             </div>

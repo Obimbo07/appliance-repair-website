@@ -1,13 +1,15 @@
 'use client'
 
-import React, { useState, useEffect } from 'react'
+import React, { useRef, useState, useEffect } from 'react'
 import { X, Mail, Percent } from 'lucide-react'
 
 export default function DiscountPopup() {
+  const submissionIdRef = useRef<string | null>(null)
   const [isVisible, setIsVisible] = useState(false)
   const [email, setEmail] = useState('')
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [isSubmitted, setIsSubmitted] = useState(false)
+  const [submissionError, setSubmissionError] = useState('')
   const popupStorageKey = 'discountPopupDismissedAt_v2'
 
   useEffect(() => {
@@ -34,30 +36,33 @@ export default function DiscountPopup() {
     window.localStorage.setItem(popupStorageKey, String(Date.now()))
   }
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     if (!email) return
 
     setIsSubmitting(true)
+    setSubmissionError('')
+    const submissionId = submissionIdRef.current ?? crypto.randomUUID()
+    submissionIdRef.current = submissionId
 
-    const subject = '🎉 New Discount Signup - 20% OFF Request'
-    const body = `New customer signup for 20% discount!
-
-Email: ${email}
-Date: ${new Date().toLocaleString()}
-
-Please send them their discount code.`
-
-    // Open email client
-    window.location.href = `mailto:information@applicare.co.ke?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
-
-    setIsSubmitting(false)
-    setIsSubmitted(true)
-
-    // Close popup after success
-    setTimeout(() => {
-      handleClose()
-    }, 3000)
+    try {
+      const response = await fetch('/api/discount-signups', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, submissionId }),
+      })
+      const result = await response.json() as { message?: string }
+      if (!response.ok) {
+        throw new Error(result.message || 'The email notification could not be sent.')
+      }
+      setIsSubmitted(true)
+    } catch (error) {
+      setSubmissionError(
+        error instanceof Error ? error.message : 'Email could not be sent. Please contact Applicare directly.',
+      )
+    } finally {
+      setIsSubmitting(false)
+    }
   }
 
   if (!isVisible) return null
@@ -109,7 +114,10 @@ Please send them their discount code.`
                   <input
                     type="email"
                     value={email}
-                    onChange={(e) => setEmail(e.target.value)}
+                    onChange={(e) => {
+                      submissionIdRef.current = null
+                      setEmail(e.target.value)
+                    }}
                     placeholder="Enter your email"
                     required
                     className="w-full pl-9 pr-3 py-2.5 rounded-lg bg-white/90 text-sm text-gray-800 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-white focus:bg-white transition-all duration-300"
@@ -124,12 +132,23 @@ Please send them their discount code.`
                     'Sending...'
                   ) : (
                     <>
-                      Get My Discount
+                      Submit discount enquiry
                       <span className="text-lg">→</span>
                     </>
                   )}
                 </button>
               </form>
+              {submissionError && (
+                <div className="mt-3 text-xs text-white" role="alert">
+                  <p>{submissionError}</p>
+                  <a
+                    className="mt-1 inline-block font-semibold underline"
+                    href={`mailto:information@applicare.co.ke?subject=${encodeURIComponent('Discount enquiry')}&body=${encodeURIComponent(`Email: ${email}`)}`}
+                  >
+                    Email Applicare instead
+                  </a>
+                </div>
+              )}
 
               {/* Terms */}
               <p className="text-white/70 text-[11px] text-center mt-2">
@@ -144,9 +163,9 @@ Please send them their discount code.`
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                 </svg>
               </div>
-              <h3 className="text-xl font-bold text-white mb-2">You&apos;re In!</h3>
+              <h3 className="text-xl font-bold text-white mb-2">Request sent</h3>
               <p className="text-white/90 text-sm">
-                Check your email for your discount code.
+                Your request was emailed to Applicare. Our team will confirm eligibility and current offer terms; this is not a discount code.
               </p>
             </div>
           )}
