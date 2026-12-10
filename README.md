@@ -9,7 +9,7 @@ Applicare website built with Next.js.
 - TypeScript
 - Tailwind CSS
 - Paystack API (deposits)
-- Nodemailer (email notifications)
+- Resend REST API (email notifications)
 
 ## 1. Clone the Project
 
@@ -39,18 +39,15 @@ pnpm install --frozen-lockfile
 
 ## 3. Configure Email and Cloudflare D1
 
-Email is sent through a generic authenticated SMTP relay using Nodemailer. No SMTP provider or credentials are bundled with the project. The SMTP relay must accept TLS submission connections from Cloudflare Workers; port 25 is not supported. Use port 465 (implicit TLS) or 587 (STARTTLS).
+Email is sent through the Resend HTTP API, which works in the Cloudflare Pages Edge Runtime. Create a Resend API key and verify the sender domain before enabling form submissions.
 
-For local development, copy `.dev.vars.example` to `.dev.vars` and set your own values. Keep `.dev.vars` and `.env.local` out of source control. For Cloudflare Workers, configure runtime variables and secrets in **Workers & Pages → applicare-website → Settings → Variables and Secrets**:
+For local development, copy `.dev.vars.example` to `.dev.vars` and set your own values. Keep `.dev.vars` and `.env.local` out of source control. For Cloudflare Pages, configure the following variables and secrets in the Pages project:
 
 ```env
-# Required SMTP settings
-SMTP_HOST=
-SMTP_PORT=587
-SMTP_USERNAME=
-SMTP_PASSWORD=
-SMTP_FROM_EMAIL=
-SMTP_FROM_NAME=Applicare
+# Required email settings
+RESEND_API_KEY=
+EMAIL_FROM_EMAIL=
+EMAIL_FROM_NAME=Applicare
 
 # Optional recipient overrides
 ADMIN_NOTIFICATION_EMAIL=information@applicare.co.ke
@@ -69,9 +66,9 @@ ALLOWED_ORIGINS=
 NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION=
 ```
 
-Set `SMTP_USERNAME` and `SMTP_PASSWORD` as Cloudflare secrets. Keep all six SMTP values server-side; do not prefix them with `NEXT_PUBLIC_` or put them in frontend code. `SMTP_PORT=25` is rejected. `SMTP_SECURE` is not used: TLS mode is selected from the port.
+Set `RESEND_API_KEY` as a Cloudflare Pages secret. `EMAIL_FROM_EMAIL` must be a sender address verified in Resend. Keep these values server-side; do not prefix them with `NEXT_PUBLIC_` or put them in frontend code.
 
-Also set `PAYSTACK_SECRET_KEY` as a Worker secret. Set `PAYSTACK_CALLBACK_URL`, `SITE_URL`, `ALLOWED_ORIGINS`, and notification recipient overrides as Worker variables. Set `NEXT_PUBLIC_SITE_URL` and `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` in the Workers Builds build variables as well, because Next.js embeds these public metadata values at build time. Do not put secret values in Workers Builds variables unless the build itself requires them.
+Also set `PAYSTACK_SECRET_KEY` as a Cloudflare Pages secret. Set `PAYSTACK_CALLBACK_URL`, `SITE_URL`, `ALLOWED_ORIGINS`, and notification recipient overrides as Pages variables. Set `NEXT_PUBLIC_SITE_URL` and `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` as build variables because Next.js embeds these public metadata values at build time. Do not put secrets in build variables.
 
 Notification recipients and templates are workflow-specific:
 
@@ -86,11 +83,9 @@ Notification recipients and templates are workflow-specific:
 
 ### D1 email outbox
 
-The Cloudflare Worker uses a D1 database named `applicare` to retain each notification before sending it. Each email has a stable idempotency key; sent entries have their message payload erased, retries skip emails already delivered, and ambiguous SMTP outcomes are marked uncertain rather than resent automatically. Pending messages remain available for retry through the same form or the payment-status retry button. The database holds contact/application details while a message is pending, so restrict D1 access to the production service administrators.
+The Cloudflare Pages Function uses a D1 database named `applicare` to retain each notification before sending it. Each email has a stable idempotency key; sent entries have their message payload erased, retries skip emails already delivered, and ambiguous email API outcomes are marked uncertain rather than resent automatically. Pending messages remain available for retry through the same form or the payment-status retry button. The database holds contact/application details while a message is pending, so restrict D1 access to production service administrators.
 
 The Wrangler binding points to the production D1 database `applicare`, and migration `0001_create_email_outbox.sql` has been applied. Do not create another database or replace its ID. Apply future migrations with `pnpm d1:remote:migrate` after reviewing the target.
-
-The initial `applicare-website` Worker is deployed without a public route (`workers_dev: false`) so its email settings can be configured before applicants or customers can use it. After SMTP is configured and a real delivery test succeeds, set `workers_dev` to `true` and redeploy to publish the `workers.dev` URL. There is no custom-domain route, so this does not change `applicare.co.ke`. After the Worker exists, add SMTP values and any recipient overrides in its settings; store `SMTP_USERNAME` and `SMTP_PASSWORD` as secrets.
 
 For local development, run `pnpm d1:local:migrate`; it creates/updates the local D1 database only.
 
@@ -113,22 +108,18 @@ pnpm build
 pnpm start
 ```
 
-For the Cloudflare Workers runtime and local D1 binding:
+For the Cloudflare Pages Edge runtime and local D1 binding:
 
 ```bash
 pnpm d1:local:migrate
 pnpm preview
 ```
 
-`pnpm preview` builds and runs a local Workers preview; it does not deploy. This application uses OpenNext on Cloudflare Workers; it is not a static Cloudflare Pages export. Do not configure `@cloudflare/next-on-pages` or a Pages build output directory. Configure **Workers Builds** for the `applicare-website` Worker with:
+This repository is configured for Cloudflare Pages with `@cloudflare/next-on-pages`. The Wrangler config declares `.vercel/output/static` as the Pages build output and retains the production D1 binding. ISR is disabled; the home, services, blog and known service detail pages are generated at build time.
 
-- Build command: `pnpm cf:build`
-- Deploy command: `pnpm cf:deploy`
-- Production branch: `main`
-- Root directory: `/`
-- The Worker name must match Wrangler's `applicare-website`.
+The Cloudflare Pages build command is `npx @cloudflare/next-on-pages@1`; the build output directory is `.vercel/output/static`. `pnpm cf:build` runs the same adapter locally, `pnpm cf:deploy` deploys the generated output, and `pnpm preview` runs it locally. Node.js runtime routes are not supported by this adapter, so server routes explicitly use the Edge Runtime.
 
-Workers Builds settings are stored in Cloudflare, not in this repository's Wrangler config. For a manual deployment, run `pnpm deploy` after verifying Worker variables and secrets. On Windows, OpenNext may require Developer Mode or WSL because its build creates symlinks.
+The existing OpenNext dependency remains in `package.json`, but this Pages build uses `@cloudflare/next-on-pages`.
 
 ## 6. Lint
 
@@ -140,9 +131,9 @@ pnpm lint
 
 - `pnpm dev` - start development server
 - `pnpm build` - create production build
-- `pnpm cf:build` - create the Cloudflare OpenNext bundle
-- `pnpm cf:deploy` - deploy the existing OpenNext bundle to Cloudflare Workers
-- `pnpm deploy` - build and deploy the Cloudflare Worker
+- `pnpm cf:build` - build the Cloudflare Pages output
+- `pnpm cf:deploy` - deploy the generated output to Cloudflare Pages
+- `pnpm deploy` - build and deploy the Cloudflare Pages project
 - `pnpm start` - run production server
 - `pnpm lint` - run ESLint
 
@@ -165,4 +156,4 @@ After callback verification, users are redirected to:
 
 ## Deploy
 
-This application is configured for Cloudflare Workers using OpenNext. The production D1 database and outbox migration are configured. The current Wrangler config keeps the Worker private with `workers_dev: false` and does not attach a custom domain. Configure the Worker variables and secrets above, verify email delivery, then enable `workers_dev` before a public `workers.dev` deployment.
+This application is configured for Cloudflare Pages using the Edge Runtime. The production D1 database and outbox migration are configured in `wrangler.jsonc`. Configure the Pages variables and secrets above before enabling email and payment workflows.

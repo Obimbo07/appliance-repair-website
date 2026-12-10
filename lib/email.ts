@@ -1,4 +1,3 @@
-import nodemailer from 'nodemailer'
 import type { TechnicianApplicationInput } from './technician-application-schema'
 import type { TrainingEnquiryInput } from './training-enquiry-schema'
 import type { ContactEnquiryInput } from './contact-enquiry-schema'
@@ -22,72 +21,60 @@ export interface BookingEmailDetails {
   paymentReference: string
 }
 
-interface SmtpConfig {
-  host: string
-  port: number
-  secure: boolean
-  username: string
-  password: string
+interface ResendConfig {
+  apiKey: string
   fromEmail: string
   fromName: string
+}
+
+class EmailApiError extends Error {
+  readonly code = 'RESEND_ERROR'
+
+  constructor(readonly responseCode: number) {
+    super(`Email provider returned HTTP ${responseCode}`)
+    this.name = 'EmailApiError'
+  }
 }
 
 function isValidEmail(value: string): boolean {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)
 }
 
-function getSmtpConfig(): SmtpConfig {
+function getResendConfig(): ResendConfig {
   const rawConfig = {
-    SMTP_HOST: process.env.SMTP_HOST?.trim(),
-    SMTP_PORT: process.env.SMTP_PORT?.trim(),
-    SMTP_USERNAME: process.env.SMTP_USERNAME?.trim(),
-    SMTP_PASSWORD: process.env.SMTP_PASSWORD,
-    SMTP_FROM_EMAIL: process.env.SMTP_FROM_EMAIL?.trim(),
-    SMTP_FROM_NAME: process.env.SMTP_FROM_NAME?.trim(),
+    RESEND_API_KEY: process.env.RESEND_API_KEY?.trim(),
+    EMAIL_FROM_EMAIL: process.env.EMAIL_FROM_EMAIL?.trim(),
+    EMAIL_FROM_NAME: process.env.EMAIL_FROM_NAME?.trim(),
   }
   const missing = Object.entries(rawConfig)
     .filter(([, value]) => !value)
     .map(([key]) => key)
 
   if (missing.length) {
-    console.error('[email] SMTP configuration missing', { missing })
+    console.error('[email] provider configuration missing', { missing })
     throw new EmailWorkflowError(
       'EMAIL_CONFIGURATION_MISSING',
       'Email is not configured. Please use WhatsApp or contact Applicare directly.',
     )
   }
 
-  const port = Number(rawConfig.SMTP_PORT)
-  if (!Number.isInteger(port) || port < 1 || port > 65535 || port === 25) {
-    throw new EmailWorkflowError(
-      'EMAIL_CONFIGURATION_MISSING',
-      'SMTP_PORT must be a valid SMTP submission port. Use 465 or 587 for Cloudflare Workers.',
-    )
-  }
   if (
-    !rawConfig.SMTP_HOST ||
-    /\s/.test(rawConfig.SMTP_HOST) ||
-    !rawConfig.SMTP_USERNAME ||
-    !rawConfig.SMTP_PASSWORD ||
-    !rawConfig.SMTP_FROM_EMAIL ||
-    !isValidEmail(rawConfig.SMTP_FROM_EMAIL) ||
-    !rawConfig.SMTP_FROM_NAME ||
-    /[\r\n]/.test(rawConfig.SMTP_FROM_NAME)
+    !rawConfig.RESEND_API_KEY ||
+    !rawConfig.EMAIL_FROM_EMAIL ||
+    !isValidEmail(rawConfig.EMAIL_FROM_EMAIL) ||
+    !rawConfig.EMAIL_FROM_NAME ||
+    /[\r\n]/.test(rawConfig.EMAIL_FROM_NAME)
   ) {
     throw new EmailWorkflowError(
       'EMAIL_CONFIGURATION_MISSING',
-      'SMTP configuration is invalid. Please check the server email settings.',
+      'Email provider configuration is invalid. Please check the server email settings.',
     )
   }
 
   return {
-    host: rawConfig.SMTP_HOST,
-    port,
-    secure: port === 465,
-    username: rawConfig.SMTP_USERNAME,
-    password: rawConfig.SMTP_PASSWORD,
-    fromEmail: rawConfig.SMTP_FROM_EMAIL,
-    fromName: rawConfig.SMTP_FROM_NAME,
+    apiKey: rawConfig.RESEND_API_KEY,
+    fromEmail: rawConfig.EMAIL_FROM_EMAIL,
+    fromName: rawConfig.EMAIL_FROM_NAME,
   }
 }
 
@@ -113,39 +100,32 @@ function formatKes(amount: number): string {
   }).format(amount)
 }
 
-async function sendSmtpMessage(message: OutgoingEmail, messageId: string): Promise<void> {
-  const config = getSmtpConfig()
-  const transporter = nodemailer.createTransport({
-    host: config.host,
-    port: config.port,
-    secure: config.secure,
-    requireTLS: !config.secure,
-    auth: {
-      user: config.username,
-      pass: config.password,
+async function sendResendMessage(message: OutgoingEmail, messageId: string): Promise<void> {
+  const config = getResendConfig()
+  const response = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${config.apiKey}`,
+      'Content-Type': 'application/json',
+      'Idempotency-Key': messageId,
     },
-    connectionTimeout: 10_000,
-    greetingTimeout: 10_000,
-    socketTimeout: 20_000,
-  })
-
-  try {
-    await transporter.sendMail({
-      from: { name: config.fromName, address: config.fromEmail },
-      to: message.to,
+    body: JSON.stringify({
+      from: `${config.fromName} <${config.fromEmail}>`,
+      to: [message.to],
       subject: message.subject,
       text: message.text,
-      messageId: `<${messageId}>`,
-    })
-  } finally {
-    transporter.close()
+    }),
+  })
+
+  if (!response.ok) {
+    throw new EmailApiError(response.status)
   }
 }
 
 async function sendMessages(submissionId: string, messages: OutgoingEmail[]): Promise<void> {
   const results = await Promise.allSettled(
     messages.map((message) =>
-      deliverEmail(submissionId, message, (messageId) => sendSmtpMessage(message, messageId)),
+      deliverEmail(submissionId, message, (messageId) => sendResendMessage(message, messageId)),
     ),
   )
   const failed = results.find((result) => result.status === 'rejected')

@@ -1,5 +1,4 @@
-import { createHash } from 'node:crypto'
-import { getCloudflareContext } from '@opennextjs/cloudflare'
+import { getRequestContext } from '@cloudflare/next-on-pages'
 
 export class EmailWorkflowError extends Error {
   constructor(
@@ -33,7 +32,7 @@ interface OutboxRecord {
 
 function getOutbox(): D1Database {
   try {
-    const database = getCloudflareContext().env.EMAIL_OUTBOX
+    const database = getRequestContext().env.EMAIL_OUTBOX
     if (database) return database
   } catch {
     throw new EmailWorkflowError(
@@ -48,41 +47,38 @@ function getOutbox(): D1Database {
   )
 }
 
-function getErrorDetails(error: unknown): { code: string; responseCode?: number; command?: string } {
-  if (!error || typeof error !== 'object') return { code: 'SMTP_ERROR' }
+function getErrorDetails(error: unknown): { code: string; responseCode?: number } {
+  if (!error || typeof error !== 'object') return { code: 'EMAIL_API_ERROR' }
 
   const details = error as {
     code?: unknown
     responseCode?: unknown
-    command?: unknown
   }
   const code =
     typeof details.code === 'string' && /^[A-Z0-9_-]{1,40}$/i.test(details.code)
       ? details.code.toUpperCase()
-      : 'SMTP_ERROR'
+      : 'EMAIL_API_ERROR'
   const responseCode =
     typeof details.responseCode === 'number' && Number.isInteger(details.responseCode)
       ? details.responseCode
       : undefined
-  const command =
-    typeof details.command === 'string' && /^[A-Z ]{1,32}$/i.test(details.command)
-      ? details.command.toUpperCase()
-      : undefined
 
-  return { code, responseCode, command }
+  return { code, responseCode }
 }
 
 function isSafeToRetry(error: unknown): boolean {
-  const { responseCode, command } = getErrorDetails(error)
-  if (command === 'DATA' || command === 'QUIT') {
-    return typeof responseCode === 'number' && responseCode >= 400 && command === 'DATA'
-  }
+  const { responseCode } = getErrorDetails(error)
   if (typeof responseCode === 'number' && responseCode >= 400) return true
-  return ['CONN', 'EHLO', 'AUTH', 'MAIL FROM', 'RCPT TO', 'STARTTLS'].includes(command || '')
+  return false
 }
 
 function getIdempotencyKey(submissionId: string, kind: string): string {
   return `${submissionId}:${kind}`
+}
+
+async function sha256(value: string): Promise<string> {
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value))
+  return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, '0')).join('')
 }
 
 export async function deliverEmail(
@@ -93,7 +89,7 @@ export async function deliverEmail(
   const database = getOutbox()
   const idempotencyKey = getIdempotencyKey(submissionId, message.kind)
   const payload = JSON.stringify(message)
-  const payloadHash = createHash('sha256').update(payload).digest('hex')
+  const payloadHash = await sha256(payload)
   const now = new Date()
   const nowIso = now.toISOString()
 
@@ -193,7 +189,7 @@ export async function deliverEmail(
     }
 
     try {
-      const messageId = `${createHash('sha256').update(idempotencyKey).digest('hex')}@notifications.applicare.co.ke`
+      const messageId = `${await sha256(idempotencyKey)}@notifications.applicare.co.ke`
       await send(messageId)
     } catch (error) {
       const retryable = isSafeToRetry(error) || error instanceof EmailWorkflowError

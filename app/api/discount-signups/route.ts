@@ -4,7 +4,7 @@ import { getEmailErrorResponse } from '@/lib/email-http'
 import { discountSignupRequestSchema } from '@/lib/discount-signup-schema'
 import { isAllowedRequestOrigin, noStoreHeaders } from '@/lib/security'
 
-export const runtime = 'nodejs'
+export const runtime = 'edge'
 
 export async function POST(request: NextRequest) {
   const headers = noStoreHeaders()

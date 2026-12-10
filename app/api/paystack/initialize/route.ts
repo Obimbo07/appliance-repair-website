@@ -7,6 +7,8 @@ import {
   noStoreHeaders,
 } from '@/lib/security'
 
+export const runtime = 'edge'
+
 function getPaystackConfig() {
   const secretKey = process.env.PAYSTACK_SECRET_KEY
 

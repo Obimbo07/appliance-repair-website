@@ -2,6 +2,8 @@ import Link from 'next/link'
 import type { Metadata } from 'next'
 import RetryBookingEmail from '@/components/RetryBookingEmail'
 
+export const runtime = 'edge'
+
 export const metadata: Metadata = {
   title: 'Payment Status | Applicare Appliance Repair Kenya',
   description:

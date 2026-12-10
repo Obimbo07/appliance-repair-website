@@ -7,7 +7,7 @@ import {
 } from '@/lib/security'
 import { trainingEnquiryRequestSchema } from '@/lib/training-enquiry-schema'
 
-export const runtime = 'nodejs'
+export const runtime = 'edge'
 
 export async function POST(request: NextRequest) {
   const headers = noStoreHeaders()

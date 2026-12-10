@@ -1,21 +1,9 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "applicare-website",
-  "main": ".open-next/worker.js",
-  "upload_source_maps": true,
-  "compatibility_date": "2026-12-09",
+  "pages_build_output_dir": ".vercel/output/static",
+  "compatibility_date": "2026-12-10",
   "compatibility_flags": ["nodejs_compat"],
-  "workers_dev": false,
-  "assets": {
-    "directory": ".open-next/assets",
-    "binding": "ASSETS"
-  },
-  "services": [
-    {
-      "binding": "WORKER_SELF_REFERENCE",
-      "service": "applicare-website"
-    }
-  ],
   "d1_databases": [
     {
       "binding": "EMAIL_OUTBOX",

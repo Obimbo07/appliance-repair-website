@@ -7,7 +7,7 @@ import {
 } from '@/lib/security'
 import { technicianApplicationRequestSchema } from '@/lib/technician-application-schema'
 
-export const runtime = 'nodejs'
+export const runtime = 'edge'
 
 export async function POST(request: NextRequest) {
   const headers = noStoreHeaders()

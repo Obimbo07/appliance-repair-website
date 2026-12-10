@@ -8,7 +8,7 @@ import {
   verifyPaystackTransaction,
 } from '@/lib/paystack-transaction'
 
-export const runtime = 'nodejs'
+export const runtime = 'edge'
 
 export async function POST(request: NextRequest) {
   const headers = noStoreHeaders()

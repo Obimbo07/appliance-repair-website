@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { noStoreHeaders, paystackReferenceSchema } from '@/lib/security'
 
+export const runtime = 'edge'
+
 function getPaystackSecretKey(): string {
   const secretKey = process.env.PAYSTACK_SECRET_KEY
 
