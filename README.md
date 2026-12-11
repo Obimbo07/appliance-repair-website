@@ -75,15 +75,17 @@ pnpm build
 pnpm start
 ```
 
-For the Cloudflare Pages Edge runtime and local D1 binding:
+For the Cloudflare Pages Edge runtime:
 
 ```bash
 pnpm preview
 ```
 
-This repository is configured for Cloudflare Pages with `@cloudflare/next-on-pages`. The Wrangler config declares `.vercel/output/static` as the Pages build output. ISR is disabled; the home, services, blog and known service detail pages are generated at build time.
+This repository is configured for Cloudflare Pages with `@cloudflare/next-on-pages`. Configure the Cloudflare Pages project with production branch `main`, build command `pnpm cf:build`, and output directory `.vercel/output/static`. Use the repository's installed adapter through pnpm rather than `npx @cloudflare/next-on-pages@1`; the latter causes Cloudflare to report npm as the detected package manager even though this project uses pnpm.
 
-The Cloudflare Pages build command is `npx @cloudflare/next-on-pages@1`; the build output directory is `.vercel/output/static`. `pnpm cf:build` runs the same adapter locally, `pnpm cf:deploy` deploys the generated output, and `pnpm preview` runs it locally. Node.js runtime routes are not supported by this adapter, so server routes explicitly use the Edge Runtime.
+The site does not use D1. Remove any `EMAIL_OUTBOX` D1 binding from the Cloudflare Pages project settings; the Wrangler config intentionally declares no D1 databases. ISR is disabled; the home, services, blog and known service detail pages are generated at build time.
+
+`pnpm cf:build` runs the Pages adapter, `pnpm cf:deploy` deploys the generated output, and `pnpm preview` runs it locally. Node.js runtime routes are not supported by this adapter, so server routes explicitly use the Edge Runtime.
 
 The existing OpenNext dependency remains in `package.json`, but this Pages build uses `@cloudflare/next-on-pages`.
 
