@@ -39,7 +39,7 @@ pnpm install --frozen-lockfile
 
 ## 3. Configure Payments
 
-Website enquiries and applications are sent through WhatsApp: the site prepares a message, and the visitor reviews and sends it in WhatsApp. The website does not send email notifications or require an email provider or D1 database.
+Website enquiries and applications are sent through WhatsApp: the site prepares a message, and the visitor reviews and sends it in WhatsApp. The contact form can also send email through Resend. No database is required.
 
 For local development, set your own values in `.dev.vars` or `.env.local` and keep those files out of source control. For Cloudflare Pages, configure the following variables and secrets in the Pages project:
 
@@ -50,11 +50,14 @@ NEXT_PUBLIC_SITE_URL=https://applicare.co.ke
 SITE_URL=https://applicare.co.ke
 ALLOWED_ORIGINS=
 NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION=
+RESEND_API_KEY=
+RESEND_FROM_EMAIL=Applicare <noreply@your-verified-domain.co.ke>
+RESEND_TO_EMAIL=information@applicare.co.ke
 ```
 
 Set `PAYSTACK_SECRET_KEY` as a Cloudflare Pages secret. Set `PAYSTACK_CALLBACK_URL`, `SITE_URL`, and `ALLOWED_ORIGINS` as Pages variables. Set `NEXT_PUBLIC_SITE_URL` and `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` as build variables because Next.js embeds these public metadata values at build time. Do not put secrets in build variables.
 
-The email address entered during booking is passed to Paystack because it is required to initialize checkout; the website does not send email notifications. Careers and equipment-hire links that open the visitor's email application (`mailto:`) remain direct client-side links.
+The email address entered during booking is passed to Paystack because it is required to initialize checkout. Careers and equipment-hire links that open the visitor's email application (`mailto:`) remain direct client-side links.
 
 Paystack still requires `PAYSTACK_SECRET_KEY`. If `PAYSTACK_CALLBACK_URL` is unset, the app uses the current site origin.
 
