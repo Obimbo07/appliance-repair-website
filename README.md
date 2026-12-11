@@ -87,6 +87,8 @@ The site does not use D1. Remove any `EMAIL_OUTBOX` D1 binding from the Cloudfla
 
 `pnpm cf:build` runs the Pages adapter, `pnpm cf:deploy` deploys the generated output, and `pnpm preview` runs it locally. Node.js runtime routes are not supported by this adapter, so server routes explicitly use the Edge Runtime.
 
+After pushing changes, confirm the Cloudflare deployment is building the latest commit on `main`. Retrying an older failed deployment rebuilds that old commit instead.
+
 The existing OpenNext dependency remains in `package.json`, but this Pages build uses `@cloudflare/next-on-pages`.
 
 ## 6. Lint
