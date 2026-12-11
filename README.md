@@ -39,7 +39,7 @@ pnpm install --frozen-lockfile
 
 ## 3. Configure Payments
 
-Website enquiries and applications are sent through WhatsApp: the site prepares a message, and the visitor reviews and sends it in WhatsApp. The contact form can also send email through Resend. No database is required.
+Website enquiries and technician applications are sent through Resend to the configured inbox. Contact form visitors receive a confirmation email; technician applicants can also use WhatsApp to share ID and certificate photos. No database is required.
 
 For local development, set your own values in `.dev.vars` or `.env.local` and keep those files out of source control. For Cloudflare Pages, configure the following variables and secrets in the Pages project:
 
