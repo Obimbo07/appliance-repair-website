@@ -1,24 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { sendBookingEmails } from '@/lib/email'
-import { EmailWorkflowError } from '@/lib/email-outbox'
 import { paystackReferenceSchema } from '@/lib/security'
 import {
-  getPaidBookingEmailDetails,
+  validatePaidBookingTransaction,
   PaystackVerificationError,
   verifyPaystackTransaction,
 } from '@/lib/paystack-transaction'
 
 export const runtime = 'edge'
-
-function getEmailStatus(error: unknown): 'retryable' | 'uncertain' {
-  if (
-    error instanceof EmailWorkflowError &&
-    (error.code === 'EMAIL_DELIVERY_UNCERTAIN' || error.code === 'EMAIL_DELIVERY_IN_PROGRESS')
-  ) {
-    return 'uncertain'
-  }
-  return 'retryable'
-}
 
 export async function GET(request: NextRequest) {
   const proto = request.headers.get('x-forwarded-proto')
@@ -56,15 +44,11 @@ export async function GET(request: NextRequest) {
 
   redirectUrl.searchParams.set('status', 'success')
   try {
-    const booking = getPaidBookingEmailDetails(transaction, reference)
-    await sendBookingEmails(booking, reference)
+    validatePaidBookingTransaction(transaction, reference)
   } catch (error) {
-    const code =
-      error instanceof EmailWorkflowError || error instanceof PaystackVerificationError
-        ? error.code
-        : 'EMAIL_NOTIFICATION_FAILED'
-    console.error('[paystack] booking email notification failed', { code })
-    redirectUrl.searchParams.set('email_status', getEmailStatus(error))
+    const code = error instanceof PaystackVerificationError ? error.code : 'PAYSTACK_BOOKING_DETAILS_INVALID'
+    console.error('[paystack] verified payment details invalid', { code })
+    redirectUrl.searchParams.set('status', 'verification_failed')
   }
 
   return NextResponse.redirect(redirectUrl)
